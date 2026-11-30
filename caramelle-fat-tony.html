@@ -291,16 +291,15 @@ body.modal-open .top-back {
 </div>
 
 <script>
+// Sostituisci questi 4 nomi file con i nomi esatti delle foto caramelle nella tua cartella
 const photos = [
-    "IMG_4569.jpeg",
-    "IMG_4568.jpeg",
-    "IMG_4567.jpeg",
-    "IMG_4566.jpeg",
-    "IMG_4565.jpeg",
-    "IMG_4564.jpeg",
-    "IMG_4563.jpeg"
+    "caramella-1.jpeg",
+    "caramella-2.jpeg",
+    "caramella-3.jpeg",
+    "caramella-4.jpeg"
 ];
-const videoFile = "IMG_4561.mov";
+// Sostituisci questo nome file con il nome esatto del video caramelle
+const videoFile = "caramelle-video.mp4";
 const sizes = ["1pz", "5pz", "10pz", "20pz", "50pz", "100pz"];
 
 function renderMediaGrid() {
@@ -322,10 +321,10 @@ function renderMediaGrid() {
 
     html += '<div class="photo-card">';
     html += '<video class="video-item" muted loop playsinline preload="auto" onclick="openVideoModal(\'' + videoFile + '\')">';
-    html += '<source src="' + videoFile + '#t=0.1" type="video/quicktime">';
     html += '<source src="' + videoFile + '#t=0.1" type="video/mp4">';
+    html += '<source src="' + videoFile + '#t=0.1" type="video/quicktime">';
     html += '</video>';
-    html += '<div class="video-label">VIDEO FAT TONY</div>';
+    html += '<div class="video-label">VIDEO CARAMELLE</div>';
     html += '</div>';
 
     grid.innerHTML = html;
