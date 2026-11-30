@@ -83,6 +83,12 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
+.media-slot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
 .video-card {
     background: rgba(13, 22, 15, 0.95);
     border: 1px solid rgba(76, 175, 80, 0.35);
@@ -109,6 +115,20 @@ body.modal-open .back-button {
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
+}
+
+.media-error-note {
+    display: none;
+    margin-top: 4px;
+    padding: 5px 6px;
+    border-radius: 8px;
+    background: rgba(185, 28, 28, 0.25);
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    word-break: break-all;
 }
 
 .video-card .product-video {
@@ -356,18 +376,35 @@ body.modal-open .back-button {
 <div class="container">
     <div class="product">
         <div class="media-grid" id="mediaGrid">
-            <img src="5586.jpeg" alt="BANANA CAKE 1" class="product-image" loading="eager">
-            <img src="67587.jpeg" alt="BANANA CAKE 2" class="product-image" loading="eager">
-            <img src="WhatsApp Image 2026-11-30 at 17.32.31.jpeg" alt="BANANA CAKE 3" class="product-image" loading="eager">
-            <img src="WhatsApp Image 2026-11-30 at 20.01.04.jpeg" alt="BANANA CAKE 4" class="product-image" loading="eager">
+            <div class="media-slot">
+                <img src="5586.jpeg" alt="BANANA CAKE 1" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: 5586.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="67587.jpeg" alt="BANANA CAKE 2" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: 67587.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="WhatsApp Image 2026-11-30 at 17.32.31.jpeg" alt="BANANA CAKE 3" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: WhatsApp Image 2026-11-30 at 17.32.31.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="WhatsApp Image 2026-11-30 at 20.01.04.jpeg" alt="BANANA CAKE 4" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: WhatsApp Image 2026-11-30 at 20.01.04.jpeg</div>
+            </div>
 
             <div class="video-card">
                 <video src="WhatsApp Video 2026-11-30 at 20.00.08.mp4#t=0.1" data-video="WhatsApp Video 2026-11-30 at 20.00.08.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="media-error-note">Manca video: WhatsApp Video 2026-11-30 at 20.00.08.mp4</div>
                 <div class="video-label">VIDEO 1</div>
             </div>
 
             <div class="video-card">
                 <video src="WhatsApp Video 2026-11-30 at 20.00.52.mp4#t=0.1" data-video="WhatsApp Video 2026-11-30 at 20.00.52.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="media-error-note">Manca video: WhatsApp Video 2026-11-30 at 20.00.52.mp4</div>
                 <div class="video-label">VIDEO 2</div>
             </div>
         </div>
@@ -510,6 +547,13 @@ function bindMediaClicks() {
             const rawSrc = img.getAttribute("src");
             if (rawSrc) openImageModal(rawSrc);
         });
+        img.addEventListener("error", function() {
+            img.style.minHeight = "140px";
+            img.style.background = "#18261b";
+            const slot = img.closest(".media-slot");
+            const note = slot ? slot.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
     });
 
     document.querySelectorAll(".product-video").forEach(function(vid) {
@@ -523,6 +567,11 @@ function bindMediaClicks() {
             if (vid.currentTime < 0.1) {
                 try { vid.currentTime = 0.1; } catch (e) {}
             }
+        }, { once: true });
+        vid.addEventListener("error", function() {
+            const card = vid.closest(".video-card");
+            const note = card ? card.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
         }, { once: true });
     });
 }
