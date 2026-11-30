@@ -2,43 +2,70 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Weed - Oasis del Sur</title>
 <link rel="stylesheet" href="style.css">
 <style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: #060b07 !important;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) 12px;
+}
+
 .folder-list {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin: 25px 0;
+    gap: 12px;
+    margin: 18px 0;
 }
 
 .folder-card {
     display: flex;
     align-items: center;
-    background: rgba(20, 30, 20, 0.75);
+    background: rgba(16, 28, 19, 0.9);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(76, 175, 80, 0.35);
     border-radius: 16px;
-    padding: 18px 20px;
-    color: white;
+    padding: 16px 18px;
+    color: #ffffff;
     text-decoration: none;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.folder-card:hover {
+.folder-card:hover,
+.folder-card:active {
     transform: translateY(-2px);
-    background: rgba(30, 45, 30, 0.85);
+    background: rgba(24, 44, 29, 0.95);
+    border-color: rgba(76, 175, 80, 0.65);
 }
 
 .folder-icon {
-    font-size: 24px;
-    margin-right: 15px;
+    font-size: 22px;
+    margin-right: 14px;
+    flex-shrink: 0;
 }
 
 .folder-title {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -47,7 +74,6 @@
 </head>
 <body>
 <div class="container">
-    
     <div class="back-button">
         <a href="shop.html" id="back" data-translate="back">
             ← Indietro
@@ -55,20 +81,29 @@
     </div>
 
     <div class="folder-list">
-        <a href="ruby-violet.html" class="folder-card">
+        <a href="kush-mint.html" class="folder-card">
             <span class="folder-icon">📁</span>
-            <span class="folder-title">RUBY VIOLET 💜</span>
+            <span class="folder-title">KUSH MINT</span>
         </a>
 
-        <a href="super-lemon-haze.html" class="folder-card">
+        <a href="forbidden-fruit.html" class="folder-card">
             <span class="folder-icon">📁</span>
-            <span class="folder-title">SUPER LEMON HAZE 🍋</span>
+            <span class="folder-title">FORBIDDEN FRUIT</span>
+        </a>
+
+        <a href="wedding-cake.html" class="folder-card">
+            <span class="folder-icon">📁</span>
+            <span class="folder-title">WEDDING CAKE</span>
+        </a>
+
+        <a href="amaretto.html" class="folder-card">
+            <span class="folder-icon">📁</span>
+            <span class="folder-title">AMARETTO</span>
         </a>
     </div>
 </div>
 
 <script>
-/* TRADUZIONI */
 const translations = {
     it: {
         back: "← Indietro"
@@ -85,14 +120,18 @@ const translations = {
 };
 
 function getLanguage() {
-    return localStorage.getItem("language") || "it";
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
 }
 
 function translatePage() {
     const lang = getLanguage();
     const texts = translations[lang] || translations.it;
     document.documentElement.lang = lang;
-    
+
     document.querySelectorAll("[data-translate]").forEach(function(el) {
         const key = el.getAttribute("data-translate");
         if (texts[key]) {
@@ -101,8 +140,8 @@ function translatePage() {
     });
 }
 
-// Esegue la traduzione subito all'apertura
-translatePage();
+window.addEventListener("DOMContentLoaded", translatePage);
+window.addEventListener("pageshow", translatePage);
 </script>
 </body>
 </html>
