@@ -30,7 +30,7 @@
     border-radius: 14px;
     object-fit: cover;
     object-position: center;
-    background-color: #000;
+    background-color: transparent;
     cursor: pointer;
 }
 
@@ -199,14 +199,13 @@
     background: linear-gradient(135deg, #28a745, #1e7e34);
 }
 
-/* LIGHTBOX / MODAL PER FOTO E VIDEO */
+/* MODAL SOLO CON X PER CHIUDERE */
 .media-modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.94);
-    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.95);
     align-items: center;
     justify-content: center;
     padding: 16px;
@@ -218,7 +217,6 @@
 }
 
 .media-modal-content {
-    position: relative;
     width: 100%;
     max-width: 720px;
     max-height: 90vh;
@@ -230,10 +228,10 @@
 .media-modal-content img,
 .media-modal-content video {
     width: 100%;
-    max-height: 85vh;
+    max-height: 86vh;
     border-radius: 14px;
     object-fit: contain;
-    background: #000;
+    background: transparent;
 }
 
 .media-modal-close {
@@ -282,12 +280,12 @@
     <div class="product">
         <!-- PRIMA LA FOTO DELLA 4A CASELLA, POI LE ALTRE FOTO E I 2 VIDEO -->
         <div class="media-grid" id="mediaGrid">
-            <img src="dirth bretch.jpeg" alt="DIRTY BRETH" class="product-image" loading="lazy" onclick="openImageModal('dirth bretch.jpeg')">
-            <img src="1.jpeg" alt="DIRTY BRETH 1" class="product-image" loading="lazy" onclick="openImageModal('1.jpeg')">
-            <img src="2.jpeg" alt="DIRTY BRETH 2" class="product-image" loading="lazy" onclick="openImageModal('2.jpeg')">
-            <img src="3.jpeg" alt="DIRTY BRETH 3" class="product-image" loading="lazy" onclick="openImageModal('3.jpeg')">
-            <video src="4.mp4" class="product-video" playsinline muted preload="metadata" onclick="openVideoModal('4.mp4')"></video>
-            <video src="5.mp4" class="product-video" playsinline muted preload="metadata" onclick="openVideoModal('5.mp4')"></video>
+            <img src="dirth bretch.jpeg" alt="" class="product-image" loading="eager" onclick="openImageModal('dirth bretch.jpeg')">
+            <img src="1.jpeg" alt="" class="product-image" loading="eager" onclick="openImageModal('1.jpeg')">
+            <img src="2.jpeg" alt="" class="product-image" loading="eager" onclick="openImageModal('2.jpeg')">
+            <img src="3.jpeg" alt="" class="product-image" loading="eager" onclick="openImageModal('3.jpeg')">
+            <video src="4.mp4#t=0.1" class="product-video" playsinline muted loop preload="auto" onclick="openVideoModal('4.mp4')"></video>
+            <video src="5.mp4#t=0.1" class="product-video" playsinline muted loop preload="auto" onclick="openVideoModal('5.mp4')"></video>
         </div>
 
         <div class="quantity-section">
@@ -324,7 +322,7 @@
     </div>
 </div>
 
-<!-- MODAL APERTURA FOTO / VIDEO -->
+<!-- MODAL SOLO CON X -->
 <div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
     <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
     <div class="media-modal-content" id="mediaModalContent"></div>
@@ -391,10 +389,20 @@ function translatePage() {
     });
 }
 
+function forceVideoFrames() {
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        vid.addEventListener("loadeddata", function() {
+            if (vid.currentTime < 0.1) {
+                try { vid.currentTime = 0.1; } catch (e) {}
+            }
+        }, { once: true });
+    });
+}
+
 function openImageModal(src) {
     const modal = document.getElementById("mediaModal");
     const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<img src="' + src + '" alt="Anteprima">';
+    box.innerHTML = '<img src="' + src + '" alt="">';
     modal.classList.add("open");
 }
 
@@ -455,10 +463,12 @@ function removeItem(index) {
 window.addEventListener("load", function() {
     translatePage();
     showMiniCart();
+    forceVideoFrames();
 });
 window.addEventListener("pageshow", function() {
     translatePage();
     showMiniCart();
+    forceVideoFrames();
 });
 </script>
 </body>
