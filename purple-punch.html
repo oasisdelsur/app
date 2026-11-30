@@ -69,75 +69,6 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
-.section-title-container {
-    width: 100%;
-    margin: 10px auto 16px auto;
-    padding: 16px 20px;
-    background: linear-gradient(145deg, rgba(20, 10, 25, 0.92), rgba(8, 15, 10, 0.96));
-    border: 1px solid rgba(224, 64, 251, 0.4);
-    border-radius: 18px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(224, 64, 251, 0.15);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.section-title-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-    animation: shine 6s infinite;
-}
-
-@keyframes shine {
-    0% { left: -100%; }
-    20% { left: 100%; }
-    100% { left: 100%; }
-}
-
-.title-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.section-title-text {
-    font-family: 'Cinzel', serif;
-    font-weight: 900;
-    font-size: 24px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    background: linear-gradient(135deg, #f3e5f5 0%, #e040fb 40%, #ea80fc 70%, #ffd700 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 8px rgba(224, 64, 251, 0.5));
-}
-
-.title-badge {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: rgba(255, 215, 0, 0.85);
-    text-transform: uppercase;
-    margin-top: 4px;
-    border-top: 1px solid rgba(255, 215, 0, 0.2);
-    padding-top: 4px;
-    width: 60%;
-}
-
 .product {
     display: block !important;
     opacity: 1 !important;
@@ -157,18 +88,7 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
-.video-card {
-    background: rgba(13, 22, 15, 0.95);
-    border: 1px solid rgba(76, 175, 80, 0.35);
-    border-radius: 14px;
-    padding: 6px;
-    min-width: 0;
-    display: flex !important;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.product-image, .product-video {
+.product-image {
     width: 100% !important;
     aspect-ratio: 3 / 4 !important;
     height: auto !important;
@@ -183,24 +103,6 @@ body.modal-open .back-button {
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
-}
-
-.video-card .product-video {
-    border-radius: 10px;
-}
-
-.video-label {
-    margin-top: 6px;
-    padding: 8px 6px;
-    border-radius: 9px;
-    background: rgba(23, 43, 27, 0.95);
-    border: 1px solid rgba(76, 175, 80, 0.35);
-    color: #ffffff !important;
-    font-size: 10px;
-    font-weight: 800;
-    text-align: center;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
 }
 
 .quantity-section {
@@ -398,8 +300,7 @@ body.modal-open .back-button {
     justify-content: center;
 }
 
-.media-modal-content img,
-.media-modal-content video {
+.media-modal-content img {
     width: 100%;
     max-height: 86dvh;
     border-radius: 14px;
@@ -425,13 +326,6 @@ body.modal-open .back-button {
     align-items: center;
     justify-content: center;
 }
-
-@media (max-width: 500px) {
-    .section-title-text {
-        font-size: 20px;
-        letter-spacing: 2px;
-    }
-}
 </style>
 </head>
 <body>
@@ -443,34 +337,12 @@ body.modal-open .back-button {
 </div>
 
 <div class="container">
-    <div class="section-title-container">
-        <div class="title-header">
-            <span class="section-title-text">PURPLE PUNCH</span>
-        </div>
-        <div class="title-badge">HIGLANDTERPS 73U</div>
-    </div>
-
     <div class="product">
         <div class="media-grid" id="mediaGrid">
-            <img src="6.jpeg" alt="PURPLE PUNCH 6" class="product-image" loading="eager">
             <img src="7.jpeg" alt="PURPLE PUNCH 7" class="product-image" loading="eager">
+            <img src="6.jpeg" alt="PURPLE PUNCH 6" class="product-image" loading="eager">
             <img src="4.jpeg" alt="PURPLE PUNCH 4" class="product-image" loading="eager">
             <img src="5.jpeg" alt="PURPLE PUNCH 5" class="product-image" loading="eager">
-
-            <div class="video-card">
-                <video src="1.mp4#t=0.1" data-video="1.mp4" class="product-video" playsinline muted loop preload="auto"></video>
-                <div class="video-label">VIDEO 1</div>
-            </div>
-
-            <div class="video-card">
-                <video src="2.mp4#t=0.1" data-video="2.mp4" class="product-video" playsinline muted loop preload="auto"></video>
-                <div class="video-label">VIDEO 2</div>
-            </div>
-
-            <div class="video-card">
-                <video src="3.mp4#t=0.1" data-video="3.mp4" class="product-video" playsinline muted loop preload="auto"></video>
-                <div class="video-label">VIDEO 3</div>
-            </div>
         </div>
 
         <div class="quantity-section">
@@ -583,20 +455,10 @@ function openImageModal(src) {
     modal.classList.add("open");
 }
 
-function openVideoModal(src) {
-    const modal = document.getElementById("mediaModal");
-    const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
-    document.body.classList.add("modal-open");
-    modal.classList.add("open");
-}
-
 function closeMediaModal(event, force) {
     if (force || event.target.id === "mediaModal") {
         const modal = document.getElementById("mediaModal");
         const box = document.getElementById("mediaModalContent");
-        const vid = box.querySelector("video");
-        if (vid) vid.pause();
         box.innerHTML = "";
         modal.classList.remove("open");
         document.body.classList.remove("modal-open");
@@ -611,20 +473,6 @@ function bindMediaClicks() {
             const rawSrc = img.getAttribute("src");
             if (rawSrc) openImageModal(rawSrc);
         });
-    });
-
-    document.querySelectorAll(".product-video").forEach(function(vid) {
-        vid.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
-            if (rawSrc) openVideoModal(rawSrc);
-        });
-        vid.addEventListener("loadeddata", function() {
-            if (vid.currentTime < 0.1) {
-                try { vid.currentTime = 0.1; } catch (e) {}
-            }
-        }, { once: true });
     });
 }
 
