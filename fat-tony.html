@@ -11,22 +11,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 20px 14px 40px 14px;
+    padding: 16px 12px 36px 12px;
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+body.modal-open .back-button {
+    display: none !important;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .section-title-container {
     width: 100%;
-    max-width: 600px;
-    margin: 15px auto 20px auto;
-    padding: 18px 24px;
+    margin: 12px auto 16px auto;
+    padding: 16px 20px;
     background: linear-gradient(145deg, rgba(25, 20, 10, 0.92), rgba(15, 15, 8, 0.95));
     border: 1px solid rgba(255, 215, 0, 0.45);
     border-radius: 18px;
@@ -50,7 +60,6 @@ body {
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
-    transition: 0.5s;
     animation: shine 6s infinite;
 }
 
@@ -64,15 +73,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
     width: 100%;
 }
 
 .section-title-text {
     font-family: 'Cinzel', serif;
     font-weight: 900;
-    font-size: 26px;
-    letter-spacing: 4px;
+    font-size: 24px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     background: linear-gradient(135deg, #ffffff 0%, #ffd700 40%, #ffae00 70%, #ff8c00 100%);
     -webkit-background-clip: text;
@@ -84,32 +92,31 @@ body {
     font-family: 'Montserrat', sans-serif;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     color: #ffd700;
     text-transform: uppercase;
     margin-top: 6px;
     border-top: 1px solid rgba(255, 215, 0, 0.3);
-    padding-top: 4px;
-    width: 60%;
-    text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+    padding-top: 5px;
+    width: 65%;
 }
 
 .media-grid-2 {
     width: 100%;
-    max-width: 600px;
-    margin: 0 auto 24px auto;
+    margin: 0 auto 18px auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
 }
 
 .photo-block {
     width: 100%;
-    padding: 10px;
-    border-radius: 18px;
-    background: rgba(15, 22, 16, 0.85);
-    border: 1px solid rgba(76, 175, 80, 0.3);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    min-width: 0;
+    padding: 8px;
+    border-radius: 16px;
+    background: rgba(15, 22, 16, 0.88);
+    border: 1px solid rgba(76, 175, 80, 0.32);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -117,45 +124,58 @@ body {
 
 .product-image, .product-video {
     width: 100%;
-    height: 195px;
+    aspect-ratio: 4 / 5;
+    height: auto;
     display: block;
-    border-radius: 14px;
+    border-radius: 12px;
     object-fit: cover;
     object-position: center;
+    background-color: transparent;
+    cursor: pointer;
 }
 
 .video-placeholder-label {
-    margin-top: 10px;
-    padding: 10px 8px;
-    border-radius: 12px;
-    background: rgba(15, 30, 18, 0.75);
+    margin-top: 8px;
+    padding: 9px 6px;
+    border-radius: 10px;
+    background: rgba(15, 30, 18, 0.8);
     border: 1px dashed rgba(76, 175, 80, 0.35);
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.8);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     text-align: center;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
 }
 
 .photo-sizes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 8px;
 }
 
 .photo-sizes button {
-    background: rgba(15, 30, 18, 0.9);
+    width: 100%;
+    min-width: 0;
+    background: rgba(15, 30, 18, 0.92);
     border: 1px solid rgba(76, 175, 80, 0.45);
     border-radius: 10px;
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
-    padding: 8px 4px;
+    padding: 9px 6px;
     cursor: pointer;
     transition: all 0.2s ease;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.photo-sizes button::after {
+    content: "＋";
+    font-size: 13px;
+    color: #4CAF50;
 }
 
 .photo-sizes button:hover, .photo-sizes button:active {
@@ -166,14 +186,14 @@ body {
 }
 
 .cart-card {
-    max-width: 600px;
-    margin: 25px auto 20px auto;
-    background: rgba(10, 20, 12, 0.9);
+    width: 100%;
+    margin: 20px auto 16px auto;
+    background: rgba(10, 20, 12, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(50, 205, 50, 0.3);
-    border-radius: 22px;
-    padding: 20px;
+    border-radius: 20px;
+    padding: 18px;
     box-shadow: 0 0 20px rgba(50, 205, 50, 0.15), inset 0 0 15px rgba(50, 205, 50, 0.05);
 }
 
@@ -187,7 +207,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding-bottom: 10px;
 }
@@ -195,26 +215,28 @@ body {
 #mini-cart {
     font-size: 14px;
     color: #e0e0e0;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .cart-item-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     background: rgba(255, 255, 255, 0.04);
-    padding: 10px 14px;
+    padding: 10px 12px;
     border-radius: 12px;
     margin-bottom: 8px;
     border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .cart-item-row button {
+    flex-shrink: 0;
     background: rgba(255, 59, 48, 0.15);
     color: #ff453a;
     border: 1px solid rgba(255, 59, 48, 0.3);
     border-radius: 20px;
-    padding: 5px 12px;
+    padding: 5px 11px;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -229,8 +251,8 @@ body {
 .cart-actions-integrated {
     display: flex;
     gap: 10px;
-    margin-top: 15px;
-    padding-top: 15px;
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -239,7 +261,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
@@ -247,7 +269,7 @@ body {
     color: #fff;
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
-    font-size: 13px;
+    font-size: 12px;
     text-decoration: none;
     transition: all 0.2s ease;
 }
@@ -266,17 +288,74 @@ body {
     background: linear-gradient(135deg, #28a745, #1e7e34);
 }
 
-@media (max-width: 500px) {
+/* MODAL SOLO CON X */
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.media-modal.open {
+    display: flex;
+}
+
+.media-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-modal-content img,
+.media-modal-content video {
+    width: 100%;
+    max-height: 86vh;
+    border-radius: 14px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(20, 20, 20, 0.88);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
     .section-title-text {
         font-size: 20px;
         letter-spacing: 2px;
     }
-    .product-image, .product-video {
-        height: 165px;
+    .media-grid-2 {
+        gap: 8px;
+    }
+    .photo-block {
+        padding: 7px;
+        border-radius: 14px;
     }
     .photo-sizes button {
-        font-size: 10px;
-        padding: 7px 2px;
+        font-size: 11px;
+        padding: 8px 6px;
     }
 }
 </style>
@@ -301,7 +380,7 @@ body {
     <div class="media-grid-2">
         <!-- FOTO 1 -->
         <div class="photo-block">
-            <img src="IMG_4569.jpeg" class="product-image" alt="FAT TONY 1">
+            <img src="IMG_4569.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4569.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 1) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 1) - 5pz')">5pz</button>
@@ -314,7 +393,7 @@ body {
 
         <!-- FOTO 2 -->
         <div class="photo-block">
-            <img src="IMG_4568.jpeg" class="product-image" alt="FAT TONY 2">
+            <img src="IMG_4568.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4568.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 2) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 2) - 5pz')">5pz</button>
@@ -327,7 +406,7 @@ body {
 
         <!-- FOTO 3 -->
         <div class="photo-block">
-            <img src="IMG_4567.jpeg" class="product-image" alt="FAT TONY 3">
+            <img src="IMG_4567.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4567.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 3) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 3) - 5pz')">5pz</button>
@@ -340,7 +419,7 @@ body {
 
         <!-- FOTO 4 -->
         <div class="photo-block">
-            <img src="IMG_4566.jpeg" class="product-image" alt="FAT TONY 4">
+            <img src="IMG_4566.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4566.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 4) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 4) - 5pz')">5pz</button>
@@ -353,7 +432,7 @@ body {
 
         <!-- FOTO 5 -->
         <div class="photo-block">
-            <img src="IMG_4565.jpeg" class="product-image" alt="FAT TONY 5">
+            <img src="IMG_4565.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4565.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 5) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 5) - 5pz')">5pz</button>
@@ -366,7 +445,7 @@ body {
 
         <!-- FOTO 6 -->
         <div class="photo-block">
-            <img src="IMG_4564.jpeg" class="product-image" alt="FAT TONY 6">
+            <img src="IMG_4564.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4564.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 6) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 6) - 5pz')">5pz</button>
@@ -379,7 +458,7 @@ body {
 
         <!-- FOTO 7 -->
         <div class="photo-block">
-            <img src="IMG_4563.jpeg" class="product-image" alt="FAT TONY 7">
+            <img src="IMG_4563.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4563.jpeg')">
             <div class="photo-sizes">
                 <button onclick="addToCart('FAT TONY (Foto 7) - 1pz')">1pz</button>
                 <button onclick="addToCart('FAT TONY (Foto 7) - 5pz')">5pz</button>
@@ -390,11 +469,11 @@ body {
             </div>
         </div>
 
-        <!-- VIDEO (SENZA BOTTONI QUANTITÀ SOTTO) -->
+        <!-- VIDEO -->
         <div class="photo-block">
-            <video class="product-video" controls autoplay loop muted playsinline>
-                <source src="IMG_4561.mov" type="video/quicktime">
-                <source src="IMG_4561.mov" type="video/mp4">
+            <video class="product-video" muted loop playsinline preload="auto" onclick="openVideoModal('IMG_4561.mov')">
+                <source src="IMG_4561.mov#t=0.1" type="video/quicktime">
+                <source src="IMG_4561.mov#t=0.1" type="video/mp4">
             </video>
             <div class="video-placeholder-label">VIDEO FAT TONY</div>
         </div>
@@ -419,6 +498,12 @@ body {
     </div>
 </div>
 
+<!-- MODAL SOLO CON X -->
+<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
+    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
+</div>
+
 <script>
 const translations = {
     it: {
@@ -427,7 +512,8 @@ const translations = {
         emptyCart: "Carrello vuoto",
         goToCart: "Vai al carrello",
         backToMenu: "Torna al menu",
-        addedToCart: "aggiunto al carrello"
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
     },
     en: {
         backToVape: "Back to Vape",
@@ -435,7 +521,8 @@ const translations = {
         emptyCart: "Empty cart",
         goToCart: "Go to cart",
         backToMenu: "Back to menu",
-        addedToCart: "added to cart"
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
     },
     es: {
         backToVape: "Volver a Vape",
@@ -443,7 +530,8 @@ const translations = {
         emptyCart: "Carrito vacío",
         goToCart: "Ir al carrito",
         backToMenu: "Volver al menú",
-        addedToCart: "añadido al carrito"
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
     },
     de: {
         backToVape: "Zurück zu Vape",
@@ -451,7 +539,8 @@ const translations = {
         emptyCart: "Warenkorb leer",
         goToCart: "Zum Warenkorb",
         backToMenu: "Zurück zum Menü",
-        addedToCart: "zum Warenkorb hinzugefügt"
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
     }
 };
 
@@ -470,6 +559,44 @@ function translatePage() {
             el.textContent = texts[key];
         }
     });
+}
+
+function forceVideoFrames() {
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        vid.addEventListener("loadeddata", function() {
+            if (vid.currentTime < 0.1) {
+                try { vid.currentTime = 0.1; } catch (e) {}
+            }
+        }, { once: true });
+    });
+}
+
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<img src="' + src + '" alt="">';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function closeMediaModal(event, force) {
+    if (force || event.target.id === "mediaModal") {
+        const modal = document.getElementById("mediaModal");
+        const box = document.getElementById("mediaModalContent");
+        const vid = box.querySelector("video");
+        if (vid) vid.pause();
+        box.innerHTML = "";
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+    }
 }
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -498,7 +625,7 @@ function showMiniCart() {
     }
     box.innerHTML = "";
     cart.forEach(function(item, index) {
-        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button onclick="removeItem(' + index + ')">❌ Rimuovi</button></div>';
+        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
     });
 }
 
@@ -512,11 +639,13 @@ function removeItem(index) {
 window.addEventListener("load", function() {
     translatePage();
     showMiniCart();
+    forceVideoFrames();
 });
 
 window.addEventListener("pageshow", function() {
     translatePage();
     showMiniCart();
+    forceVideoFrames();
 });
 </script>
 </body>
