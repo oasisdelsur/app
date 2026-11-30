@@ -83,6 +83,12 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
+.media-slot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
 .video-card {
     background: rgba(13, 22, 15, 0.95);
     border: 1px solid rgba(76, 175, 80, 0.35);
@@ -109,6 +115,20 @@ body.modal-open .back-button {
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
+}
+
+.media-error-note {
+    display: none;
+    margin-top: 4px;
+    padding: 5px 6px;
+    border-radius: 8px;
+    background: rgba(185, 28, 28, 0.25);
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    word-break: break-all;
 }
 
 .video-card .product-video {
@@ -355,4 +375,269 @@ body.modal-open .back-button {
 
 <div class="container">
     <div class="product">
-        <div
+        <div class="media-grid" id="mediaGrid">
+            <div class="media-slot">
+                <img src="43243.jpeg" alt="PASSION OG 1" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: 43243.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="WhatsApp Image 2026-11-30 at 4.jpeg" alt="PASSION OG 2" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: WhatsApp Image 2026-11-30 at 4.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="WhatsApp Image 2026-11-30 at 17.32.30.jpeg" alt="PASSION OG 3" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: WhatsApp Image 2026-11-30 at 17.32.30.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="WhatsApp Image 2026-11-30 at 19.48.58.jpeg" alt="PASSION OG 4" class="product-image" loading="eager">
+                <div class="media-error-note">Manca: WhatsApp Image 2026-11-30 at 19.48.58.jpeg</div>
+            </div>
+
+            <div class="video-card">
+                <video src="WhatsApp Video 2026-11-30 at 19.47.45.mp4#t=0.1" data-video="WhatsApp Video 2026-11-30 at 19.47.45.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="media-error-note">Manca video: WhatsApp Video 2026-11-30 at 19.47.45.mp4</div>
+                <div class="video-label">VIDEO 1</div>
+            </div>
+
+            <div class="video-card">
+                <video src="WhatsApp Video 2026-11-30 at 19.48.48.mp4#t=0.1" data-video="WhatsApp Video 2026-11-30 at 19.48.48.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="media-error-note">Manca video: WhatsApp Video 2026-11-30 at 19.48.48.mp4</div>
+                <div class="video-label">VIDEO 2</div>
+            </div>
+        </div>
+
+        <div class="quantity-section">
+            <div class="quantity-title" id="choose" data-translate="chooseQuantity">
+                FORMATI DISPONIBILI 👇
+            </div>
+            <div class="sizes">
+                <button type="button" onclick="addToCart('PASSION OG - 10g')">10g</button>
+                <button type="button" onclick="addToCart('PASSION OG - 20g')">20g</button>
+                <button type="button" onclick="addToCart('PASSION OG - 50g')">50g</button>
+                <button type="button" onclick="addToCart('PASSION OG - 100g')">100g</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-card" id="cart-section">
+        <div class="cart-title-custom">
+            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
+        </div>
+        <div id="mini-cart">
+            <span data-translate="emptyCart">Carrello vuoto</span>
+        </div>
+
+        <div class="cart-actions-integrated">
+            <a href="spedizione.html" class="btn-action-int primary" id="goCart">
+                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
+            </a>
+            <a href="shop.html" class="btn-action-int" id="goMenu">
+                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
+    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
+</div>
+
+<script>
+const translations = {
+    it: {
+        backTo73u: "← Indietro",
+        chooseQuantity: "FORMATI DISPONIBILI 👇",
+        cartTitle: "CARRELLO",
+        emptyCart: "Carrello vuoto",
+        goToCart: "Vai al carrello",
+        backToMenu: "Torna al menu",
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
+    },
+    en: {
+        backTo73u: "← Back",
+        chooseQuantity: "AVAILABLE SIZES 👇",
+        cartTitle: "CART",
+        emptyCart: "Empty cart",
+        goToCart: "Go to cart",
+        backToMenu: "Back to menu",
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
+    },
+    es: {
+        backTo73u: "← Atrás",
+        chooseQuantity: "FORMATOS DISPONIBLES 👇",
+        cartTitle: "CARRITO",
+        emptyCart: "Carrito vacío",
+        goToCart: "Ir al carrito",
+        backToMenu: "Volver al menú",
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
+    },
+    de: {
+        backTo73u: "← Zurück",
+        chooseQuantity: "VERFÜGBARE GRÖSSEN 👇",
+        cartTitle: "WARENKORB",
+        emptyCart: "Warenkorb leer",
+        goToCart: "Zum Warenkorb",
+        backToMenu: "Zurück zum Menü",
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
+    }
+};
+
+function getLanguage() {
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
+}
+
+function translatePage() {
+    const lang = getLanguage();
+    const texts = translations[lang] || translations.it;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-translate]").forEach(function(el) {
+        const key = el.getAttribute("data-translate");
+        if (texts[key]) {
+            el.textContent = texts[key];
+        }
+    });
+}
+
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<img src="' + src + '" alt="">';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function closeMediaModal(event, force) {
+    if (force || event.target.id === "mediaModal") {
+        const modal = document.getElementById("mediaModal");
+        const box = document.getElementById("mediaModalContent");
+        const vid = box.querySelector("video");
+        if (vid) vid.pause();
+        box.innerHTML = "";
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function bindMediaClicks() {
+    document.querySelectorAll(".product-image").forEach(function(img) {
+        img.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = img.getAttribute("src");
+            if (rawSrc) openImageModal(rawSrc);
+        });
+        img.addEventListener("error", function() {
+            img.style.minHeight = "140px";
+            img.style.background = "#18261b";
+            const slot = img.closest(".media-slot");
+            const note = slot ? slot.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        vid.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+        vid.addEventListener("loadeddata", function() {
+            if (vid.currentTime < 0.1) {
+                try { vid.currentTime = 0.1; } catch (e) {}
+            }
+        }, { once: true });
+        vid.addEventListener("error", function() {
+            const card = vid.closest(".video-card");
+            const note = card ? card.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writeCart(nextCart) {
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
+    box.innerHTML = "";
+    cart.forEach(function(item, index) {
+        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
+    });
+}
+
+function removeItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    writeCart(cart);
+    showMiniCart();
+}
+
+function initPassionPage() {
+    translatePage();
+    showMiniCart();
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", initPassionPage);
+} else {
+    initPassionPage();
+}
+window.addEventListener("pageshow", initPassionPage);
+</script>
+</body>
+</html>
