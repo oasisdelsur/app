@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIRTY BRETH - Oasis del Sur</title>
+<title>Oasis del Sur</title>
 <link rel="stylesheet" href="style.css">
 
 <!-- FONT LUXURY & PREMIUM FROM GOOGLE FONTS -->
@@ -12,102 +12,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-.section-title-container {
-    width: 100%;
-    max-width: 600px;
-    margin: 12px auto 14px auto;
-    padding: 16px 20px;
-    box-sizing: border-box;
-    background: linear-gradient(145deg, rgba(20, 10, 25, 0.9), rgba(8, 15, 10, 0.95));
-    border: 1px solid rgba(224, 64, 251, 0.4);
-    border-radius: 18px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(224, 64, 251, 0.15);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.section-title-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-    transition: 0.5s;
-    animation: shine 6s infinite;
-}
-
-@keyframes shine {
-    0% { left: -100%; }
-    20% { left: 100%; }
-    100% { left: 100%; }
-}
-
-.title-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.section-title-text {
-    font-family: 'Cinzel', serif;
-    font-weight: 900;
-    font-size: 26px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    background: linear-gradient(135deg, #f3e5f5 0%, #e040fb 40%, #ea80fc 70%, #ffd700 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 8px rgba(224, 64, 251, 0.5));
-}
-
-.title-badge {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: rgba(255, 215, 0, 0.85);
-    text-transform: uppercase;
-    margin-top: 4px;
-    border-top: 1px solid rgba(255, 215, 0, 0.2);
-    padding-top: 4px;
-    width: 60%;
-}
-
 .media-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    gap: 8px;
     width: 100%;
     max-width: 600px;
-    margin: 0 auto 8px auto;
+    margin: 8px auto 10px auto;
     box-sizing: border-box;
 }
 
 .product-image, .product-video {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
     height: auto;
     display: block;
-    border-radius: 12px;
+    border-radius: 14px;
     object-fit: cover;
     object-position: center;
     background-color: #000;
+    cursor: pointer;
 }
 
 .quantity-section {
     text-align: center;
-    margin: 8px auto 16px auto;
+    margin: 10px auto 16px auto;
     width: 100%;
     max-width: 600px;
 }
@@ -270,10 +199,69 @@
     background: linear-gradient(135deg, #28a745, #1e7e34);
 }
 
+/* LIGHTBOX / MODAL PER FOTO E VIDEO */
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.media-modal.open {
+    display: flex;
+}
+
+.media-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-modal-content img,
+.media-modal-content video {
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 14px;
+    object-fit: contain;
+    background: #000;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10000;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(20, 20, 20, 0.85);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 @media (max-width: 500px) {
-    .section-title-text {
-        font-size: 20px;
-        letter-spacing: 2px;
+    .media-grid {
+        gap: 6px;
+    }
+    .product-image, .product-video {
+        aspect-ratio: 3 / 4;
+        border-radius: 12px;
     }
     .sizes button {
         font-size: 14px;
@@ -291,22 +279,15 @@
 </div>
 
 <div class="container">
-    <div class="section-title-container">
-        <div class="title-header">
-            <span class="section-title-text">DIRTY BRETH</span>
-        </div>
-        <div class="title-badge">HIGLANDTERPS 73U</div>
-    </div>
-
     <div class="product">
         <!-- PRIMA LA FOTO DELLA 4A CASELLA, POI LE ALTRE FOTO E I 2 VIDEO -->
         <div class="media-grid" id="mediaGrid">
-            <img src="dirth bretch.jpeg" alt="DIRTY BRETH" class="product-image" loading="lazy">
-            <img src="1.jpeg" alt="DIRTY BRETH 1" class="product-image" loading="lazy">
-            <img src="2.jpeg" alt="DIRTY BRETH 2" class="product-image" loading="lazy">
-            <img src="3.jpeg" alt="DIRTY BRETH 3" class="product-image" loading="lazy">
-            <video src="4.mp4" class="product-video" controls playsinline muted preload="metadata"></video>
-            <video src="5.mp4" class="product-video" controls playsinline muted preload="metadata"></video>
+            <img src="dirth bretch.jpeg" alt="DIRTY BRETH" class="product-image" loading="lazy" onclick="openImageModal('dirth bretch.jpeg')">
+            <img src="1.jpeg" alt="DIRTY BRETH 1" class="product-image" loading="lazy" onclick="openImageModal('1.jpeg')">
+            <img src="2.jpeg" alt="DIRTY BRETH 2" class="product-image" loading="lazy" onclick="openImageModal('2.jpeg')">
+            <img src="3.jpeg" alt="DIRTY BRETH 3" class="product-image" loading="lazy" onclick="openImageModal('3.jpeg')">
+            <video src="4.mp4" class="product-video" playsinline muted preload="metadata" onclick="openVideoModal('4.mp4')"></video>
+            <video src="5.mp4" class="product-video" playsinline muted preload="metadata" onclick="openVideoModal('5.mp4')"></video>
         </div>
 
         <div class="quantity-section">
@@ -341,6 +322,12 @@
             </a>
         </div>
     </div>
+</div>
+
+<!-- MODAL APERTURA FOTO / VIDEO -->
+<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
+    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
 </div>
 
 <script>
@@ -402,6 +389,31 @@ function translatePage() {
             el.textContent = texts[key];
         }
     });
+}
+
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<img src="' + src + '" alt="Anteprima">';
+    modal.classList.add("open");
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    modal.classList.add("open");
+}
+
+function closeMediaModal(event, force) {
+    if (force || event.target.id === "mediaModal") {
+        const modal = document.getElementById("mediaModal");
+        const box = document.getElementById("mediaModalContent");
+        const vid = box.querySelector("video");
+        if (vid) vid.pause();
+        box.innerHTML = "";
+        modal.classList.remove("open");
+    }
 }
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
