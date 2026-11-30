@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PURPLE PUNCH - Oasis del Sur</title>
 <link rel="stylesheet" href="style.css">
 
@@ -11,13 +11,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-.section-title-container {
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    background: #060b07 !important;
+    color: #ffffff !important;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-text-size-adjust: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.modal-open .back-button {
+    display: none !important;
+}
+
+.back-button {
+    display: block !important;
     width: 100%;
     max-width: 600px;
-    margin: 15px auto 20px auto;
-    padding: 18px 24px;
-    box-sizing: border-box;
-    background: linear-gradient(145deg, rgba(20, 10, 25, 0.9), rgba(8, 15, 10, 0.95));
+    margin: 0 auto;
+    padding: max(10px, env(safe-area-inset-top)) 10px 6px 10px;
+    position: relative;
+    z-index: 3;
+}
+
+.back-button a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(16, 28, 19, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.container {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 8px calc(24px + env(safe-area-inset-bottom)) 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title-container {
+    width: 100%;
+    margin: 10px auto 16px auto;
+    padding: 16px 20px;
+    background: linear-gradient(145deg, rgba(20, 10, 25, 0.92), rgba(8, 15, 10, 0.96));
     border: 1px solid rgba(224, 64, 251, 0.4);
     border-radius: 18px;
     backdrop-filter: blur(12px);
@@ -40,7 +96,6 @@
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-    transition: 0.5s;
     animation: shine 6s infinite;
 }
 
@@ -61,8 +116,8 @@
 .section-title-text {
     font-family: 'Cinzel', serif;
     font-weight: 900;
-    font-size: 26px;
-    letter-spacing: 4px;
+    font-size: 24px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     background: linear-gradient(135deg, #f3e5f5 0%, #e040fb 40%, #ea80fc 70%, #ffd700 100%);
     -webkit-background-clip: text;
@@ -83,41 +138,90 @@
     width: 60%;
 }
 
-.media-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+.product {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     width: 100%;
-    max-width: 600px;
-    margin: 0 auto 20px auto;
-    box-sizing: border-box;
+}
+
+.media-grid {
+    display: grid !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    width: 100%;
+    margin: 8px auto 12px auto;
+    position: relative;
+    z-index: 2;
+}
+
+.video-card {
+    background: rgba(13, 22, 15, 0.95);
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    border-radius: 14px;
+    padding: 6px;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .product-image, .product-video {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    height: auto;
-    display: block;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     border-radius: 14px;
     object-fit: cover;
     object-position: center;
-    background-color: #000;
+    background-color: #101912;
+    border: 1px solid rgba(76, 175, 80, 0.28);
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.video-card .product-video {
+    border-radius: 10px;
+}
+
+.video-label {
+    margin-top: 6px;
+    padding: 8px 6px;
+    border-radius: 9px;
+    background: rgba(23, 43, 27, 0.95);
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    color: #ffffff !important;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
 }
 
 .quantity-section {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     text-align: center;
-    margin: 25px 0 20px 0;
+    margin: 12px auto 16px auto;
     width: 100%;
+    position: relative;
+    z-index: 2;
 }
 
 .quantity-title {
     font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
-    color: #ffffff;
+    color: #ffffff !important;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
     text-align: center;
     display: flex;
     align-items: center;
@@ -127,31 +231,33 @@
 }
 
 .sizes {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px;
     width: 100%;
 }
 
 .sizes button {
     width: 100%;
-    background: rgba(15, 30, 18, 0.85);
+    min-width: 0;
+    background: rgba(15, 30, 18, 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(76, 175, 80, 0.4);
-    border-radius: 14px;
-    color: #ffffff;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+    border-radius: 12px;
+    color: #ffffff !important;
     font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 800;
-    padding: 14px 18px;
+    padding: 11px 12px;
     text-align: left;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: all 0.2s ease;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    pointer-events: auto;
 }
 
 .sizes button::after {
@@ -168,13 +274,20 @@
 }
 
 .cart-card {
-    background: rgba(10, 20, 12, 0.9);
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    width: 100%;
+    background: rgba(10, 20, 12, 0.95);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(50, 205, 50, 0.3);
+    border: 1px solid rgba(50, 205, 50, 0.35);
     border-radius: 22px;
-    padding: 20px;
-    margin: 25px 0 20px 0;
+    padding: 18px;
+    margin: 16px auto 24px auto;
     box-shadow: 0 0 20px rgba(50, 205, 50, 0.15), inset 0 0 15px rgba(50, 205, 50, 0.05);
 }
 
@@ -183,7 +296,7 @@
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: #4CAF50;
+    color: #4CAF50 !important;
     text-transform: uppercase;
     display: flex;
     align-items: center;
@@ -194,25 +307,27 @@
 }
 
 #mini-cart {
-    font-size: 14px;
-    color: #e0e0e0;
-    margin-bottom: 16px;
+    font-size: 13px;
+    color: #e0e0e0 !important;
+    margin-bottom: 14px;
 }
 
 .cart-item-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     background: rgba(255, 255, 255, 0.04);
-    padding: 10px 14px;
+    padding: 10px 12px;
     border-radius: 12px;
     margin-bottom: 8px;
     border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .cart-item-row button {
+    flex-shrink: 0;
     background: rgba(255, 59, 48, 0.15);
-    color: #ff453a;
+    color: #ff453a !important;
     border: 1px solid rgba(255, 59, 48, 0.3);
     border-radius: 20px;
     padding: 5px 12px;
@@ -224,14 +339,14 @@
 
 .cart-item-row button:hover {
     background: #ff3b30;
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .cart-actions-integrated {
     display: flex;
     gap: 10px;
-    margin-top: 15px;
-    padding-top: 15px;
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -245,7 +360,7 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
     padding: 12px 8px;
-    color: #fff;
+    color: #fff !important;
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
     font-size: 13px;
@@ -259,12 +374,56 @@
     box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
 }
 
-.btn-action-int:hover {
-    background: rgba(255, 255, 255, 0.15);
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
 }
 
-.btn-action-int.primary:hover {
-    background: linear-gradient(135deg, #28a745, #1e7e34);
+.media-modal.open {
+    display: flex !important;
+}
+
+.media-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-modal-content img,
+.media-modal-content video {
+    width: 100%;
+    max-height: 86dvh;
+    border-radius: 14px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(20, 20, 20, 0.88);
+    color: #fff !important;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 @media (max-width: 500px) {
@@ -292,18 +451,37 @@
     </div>
 
     <div class="product">
-        <div class="media-grid" id="mediaGrid"></div>
+        <div class="media-grid" id="mediaGrid">
+            <img src="6.jpeg" alt="PURPLE PUNCH 6" class="product-image" loading="eager">
+            <img src="7.jpeg" alt="PURPLE PUNCH 7" class="product-image" loading="eager">
+            <img src="4.jpeg" alt="PURPLE PUNCH 4" class="product-image" loading="eager">
+            <img src="5.jpeg" alt="PURPLE PUNCH 5" class="product-image" loading="eager">
+
+            <div class="video-card">
+                <video src="1.mp4#t=0.1" data-video="1.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="video-label">VIDEO 1</div>
+            </div>
+
+            <div class="video-card">
+                <video src="2.mp4#t=0.1" data-video="2.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="video-label">VIDEO 2</div>
+            </div>
+
+            <div class="video-card">
+                <video src="3.mp4#t=0.1" data-video="3.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="video-label">VIDEO 3</div>
+            </div>
+        </div>
 
         <div class="quantity-section">
             <div class="quantity-title" id="choose" data-translate="chooseQuantity">
                 FORMATI DISPONIBILI 👇
             </div>
             <div class="sizes">
-                <button onclick="addToCart('PURPLE PUNCH - 10g')">10g</button>
-                <button onclick="addToCart('PURPLE PUNCH - 20g')">20g</button>
-                <button onclick="addToCart('PURPLE PUNCH - 50g')">50g</button>
-                <button onclick="addToCart('PURPLE PUNCH - 100g')">100g</button>
-                <button onclick="addToCart('PURPLE PUNCH - 500g')">500g</button>
+                <button type="button" onclick="addToCart('PURPLE PUNCH - 10g')">10g</button>
+                <button type="button" onclick="addToCart('PURPLE PUNCH - 20g')">20g</button>
+                <button type="button" onclick="addToCart('PURPLE PUNCH - 50g')">50g</button>
+                <button type="button" onclick="addToCart('PURPLE PUNCH - 100g')">100g</button>
             </div>
         </div>
     </div>
@@ -317,7 +495,7 @@
         </div>
 
         <div class="cart-actions-integrated">
-            <a href="shop.html" class="btn-action-int primary" id="goCart">
+            <a href="spedizione.html" class="btn-action-int primary" id="goCart">
                 <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
             </a>
             <a href="shop.html" class="btn-action-int" id="goMenu">
@@ -325,6 +503,11 @@
             </a>
         </div>
     </div>
+</div>
+
+<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
+    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
 </div>
 
 <script>
@@ -336,7 +519,8 @@ const translations = {
         emptyCart: "Carrello vuoto",
         goToCart: "Vai al carrello",
         backToMenu: "Torna al menu",
-        addedToCart: "aggiunto al carrello"
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
     },
     en: {
         backTo73u: "← Back",
@@ -345,7 +529,8 @@ const translations = {
         emptyCart: "Empty cart",
         goToCart: "Go to cart",
         backToMenu: "Back to menu",
-        addedToCart: "added to cart"
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
     },
     es: {
         backTo73u: "← Atrás",
@@ -354,7 +539,8 @@ const translations = {
         emptyCart: "Carrito vacío",
         goToCart: "Ir al carrito",
         backToMenu: "Volver al menú",
-        addedToCart: "añadido al carrito"
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
     },
     de: {
         backTo73u: "← Zurück",
@@ -363,12 +549,17 @@ const translations = {
         emptyCart: "Warenkorb leer",
         goToCart: "Zum Warenkorb",
         backToMenu: "Zurück zum Menü",
-        addedToCart: "zum Warenkorb hinzugefügt"
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
     }
 };
 
 function getLanguage() {
-    return localStorage.getItem("language") || "it";
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
 }
 
 function translatePage() {
@@ -384,11 +575,79 @@ function translatePage() {
     });
 }
 
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<img src="' + src + '" alt="">';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function closeMediaModal(event, force) {
+    if (force || event.target.id === "mediaModal") {
+        const modal = document.getElementById("mediaModal");
+        const box = document.getElementById("mediaModalContent");
+        const vid = box.querySelector("video");
+        if (vid) vid.pause();
+        box.innerHTML = "";
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function bindMediaClicks() {
+    document.querySelectorAll(".product-image").forEach(function(img) {
+        img.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = img.getAttribute("src");
+            if (rawSrc) openImageModal(rawSrc);
+        });
+    });
+
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        vid.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+        vid.addEventListener("loadeddata", function() {
+            if (vid.currentTime < 0.1) {
+                try { vid.currentTime = 0.1; } catch (e) {}
+            }
+        }, { once: true });
+    });
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writeCart(nextCart) {
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
 
 function addToCart(product) {
+    const cart = readCart();
     cart.push(product);
-    localStorage.setItem("cart", JSON.stringify(cart));
+    writeCart(cart);
     showMiniCart();
     const lang = getLanguage();
     const t = translations[lang] || translations.it;
@@ -396,35 +655,41 @@ function addToCart(product) {
 }
 
 function showMiniCart() {
+    const cart = readCart();
     const box = document.getElementById("mini-cart");
     if (!box) return;
     const lang = getLanguage();
     const t = translations[lang] || translations.it;
 
     if (cart.length === 0) {
-        box.innerHTML = t.emptyCart;
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
         return;
     }
     box.innerHTML = "";
     cart.forEach(function(item, index) {
-        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button onclick="removeItem(' + index + ')">❌ Rimuovi</button></div>';
+        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
     });
 }
 
 function removeItem(index) {
+    const cart = readCart();
     cart.splice(index, 1);
-    localStorage.setItem("cart", JSON.stringify(cart));
+    writeCart(cart);
     showMiniCart();
 }
 
-window.addEventListener("load", function() {
+function initPurplePunchPage() {
     translatePage();
     showMiniCart();
-});
-window.addEventListener("pageshow", function() {
-    translatePage();
-    showMiniCart();
-});
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", initPurplePunchPage);
+} else {
+    initPurplePunchPage();
+}
+window.addEventListener("pageshow", initPurplePunchPage);
 </script>
 </body>
 </html>
