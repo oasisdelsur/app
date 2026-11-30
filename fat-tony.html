@@ -102,15 +102,17 @@ body.modal-open .back-button {
 }
 
 .media-grid-2 {
-    width: 100%;
+    width: 100% !important;
     margin: 0 auto 18px auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    position: relative;
+    z-index: 2;
 }
 
 .photo-block {
-    width: 100%;
+    width: 100% !important;
     min-width: 0;
     padding: 8px;
     border-radius: 16px;
@@ -123,15 +125,17 @@ body.modal-open .back-button {
 }
 
 .product-image, .product-video {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    height: auto;
+    width: 100% !important;
+    aspect-ratio: 4 / 5 !important;
+    height: auto !important;
     display: block;
     border-radius: 12px;
     object-fit: cover;
     object-position: center;
     background-color: transparent;
     cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .video-placeholder-label {
@@ -148,9 +152,9 @@ body.modal-open .back-button {
 }
 
 .photo-sizes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
     margin-top: 8px;
 }
 
@@ -170,6 +174,7 @@ body.modal-open .back-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    pointer-events: auto;
 }
 
 .photo-sizes button::after {
@@ -186,12 +191,17 @@ body.modal-open .back-button {
 }
 
 .cart-card {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative;
+    z-index: 2;
     width: 100%;
     margin: 20px auto 16px auto;
     background: rgba(10, 20, 12, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(50, 205, 50, 0.3);
+    border: 1px solid rgba(50, 205, 50, 0.35);
     border-radius: 20px;
     padding: 18px;
     box-shadow: 0 0 20px rgba(50, 205, 50, 0.15), inset 0 0 15px rgba(50, 205, 50, 0.05);
@@ -284,369 +294,4 @@ body.modal-open .back-button {
     background: rgba(255, 255, 255, 0.15);
 }
 
-.btn-action-int.primary:hover {
-    background: linear-gradient(135deg, #28a745, #1e7e34);
-}
-
-/* MODAL SOLO CON X */
-.media-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 2147483647;
-    background: rgba(0, 0, 0, 0.95);
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-}
-
-.media-modal.open {
-    display: flex;
-}
-
-.media-modal-content {
-    width: 100%;
-    max-width: 720px;
-    max-height: 90vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.media-modal-content img,
-.media-modal-content video {
-    width: 100%;
-    max-height: 86vh;
-    border-radius: 14px;
-    object-fit: contain;
-    background: transparent;
-}
-
-.media-modal-close {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 2147483647;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(20, 20, 20, 0.88);
-    color: #fff;
-    font-size: 22px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-@media (max-width: 480px) {
-    .section-title-text {
-        font-size: 20px;
-        letter-spacing: 2px;
-    }
-    .media-grid-2 {
-        gap: 8px;
-    }
-    .photo-block {
-        padding: 7px;
-        border-radius: 14px;
-    }
-    .photo-sizes button {
-        font-size: 11px;
-        padding: 8px 6px;
-    }
-}
-</style>
-</head>
-<body>
-
-<div class="back-button">
-    <a href="VAPE.html" id="back">
-        <span class="back-circle">←</span>
-        <span class="back-label" data-translate="backToVape">Torna a Vape</span>
-    </a>
-</div>
-
-<div class="container">
-    <div class="section-title-container">
-        <div class="title-header">
-            <span class="section-title-text">FAT TONY</span>
-        </div>
-        <div class="title-badge">PREMIUM EDITION</div>
-    </div>
-
-    <div class="media-grid-2">
-        <!-- FOTO 1 -->
-        <div class="photo-block">
-            <img src="IMG_4569.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4569.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 1) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 1) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 1) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 1) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 1) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 1) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- FOTO 2 -->
-        <div class="photo-block">
-            <img src="IMG_4568.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4568.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 2) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 2) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 2) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 2) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 2) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 2) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- FOTO 3 -->
-        <div class="photo-block">
-            <img src="IMG_4567.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4567.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 3) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 3) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 3) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 3) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 3) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 3) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- FOTO 4 -->
-        <div class="photo-block">
-            <img src="IMG_4566.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4566.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 4) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 4) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 4) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 4) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 4) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 4) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- FOTO 5 -->
-        <div class="photo-block">
-            <img src="IMG_4565.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4565.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 5) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 5) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 5) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 5) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 5) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 5) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- FOTO 6 -->
-        <div class="photo-block">
-            <img src="IMG_4564.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4564.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 6) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 6) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 6) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 6) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 6) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 6) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- FOTO 7 -->
-        <div class="photo-block">
-            <img src="IMG_4563.jpeg" class="product-image" alt="" loading="eager" onclick="openImageModal('IMG_4563.jpeg')">
-            <div class="photo-sizes">
-                <button onclick="addToCart('FAT TONY (Foto 7) - 1pz')">1pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 7) - 5pz')">5pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 7) - 10pz')">10pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 7) - 20pz')">20pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 7) - 50pz')">50pz</button>
-                <button onclick="addToCart('FAT TONY (Foto 7) - 100pz')">100pz</button>
-            </div>
-        </div>
-
-        <!-- VIDEO -->
-        <div class="photo-block">
-            <video class="product-video" muted loop playsinline preload="auto" onclick="openVideoModal('IMG_4561.mov')">
-                <source src="IMG_4561.mov#t=0.1" type="video/quicktime">
-                <source src="IMG_4561.mov#t=0.1" type="video/mp4">
-            </video>
-            <div class="video-placeholder-label">VIDEO FAT TONY</div>
-        </div>
-    </div>
-
-    <div class="cart-card" id="cart-section">
-        <div class="cart-title-custom">
-            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
-        </div>
-        <div id="mini-cart">
-            <span data-translate="emptyCart">Carrello vuoto</span>
-        </div>
-
-        <div class="cart-actions-integrated">
-            <a href="shop.html" class="btn-action-int primary" id="goCart">
-                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
-            </a>
-            <a href="shop.html" class="btn-action-int" id="goMenu">
-                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
-            </a>
-        </div>
-    </div>
-</div>
-
-<!-- MODAL SOLO CON X -->
-<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
-    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
-    <div class="media-modal-content" id="mediaModalContent"></div>
-</div>
-
-<script>
-const translations = {
-    it: {
-        backToVape: "Torna a Vape",
-        cartTitle: "CARRELLO",
-        emptyCart: "Carrello vuoto",
-        goToCart: "Vai al carrello",
-        backToMenu: "Torna al menu",
-        addedToCart: "aggiunto al carrello",
-        removeBtn: "❌ Rimuovi"
-    },
-    en: {
-        backToVape: "Back to Vape",
-        cartTitle: "CART",
-        emptyCart: "Empty cart",
-        goToCart: "Go to cart",
-        backToMenu: "Back to menu",
-        addedToCart: "added to cart",
-        removeBtn: "❌ Remove"
-    },
-    es: {
-        backToVape: "Volver a Vape",
-        cartTitle: "CARRITO",
-        emptyCart: "Carrito vacío",
-        goToCart: "Ir al carrito",
-        backToMenu: "Volver al menú",
-        addedToCart: "añadido al carrito",
-        removeBtn: "❌ Quitar"
-    },
-    de: {
-        backToVape: "Zurück zu Vape",
-        cartTitle: "WARENKORB",
-        emptyCart: "Warenkorb leer",
-        goToCart: "Zum Warenkorb",
-        backToMenu: "Zurück zum Menü",
-        addedToCart: "zum Warenkorb hinzugefügt",
-        removeBtn: "❌ Entfernen"
-    }
-};
-
-function getLanguage() {
-    return localStorage.getItem("language") || "it";
-}
-
-function translatePage() {
-    const lang = getLanguage();
-    const texts = translations[lang] || translations.it;
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-translate]").forEach(function(el) {
-        const key = el.getAttribute("data-translate");
-        if (texts[key]) {
-            el.textContent = texts[key];
-        }
-    });
-}
-
-function forceVideoFrames() {
-    document.querySelectorAll(".product-video").forEach(function(vid) {
-        vid.addEventListener("loadeddata", function() {
-            if (vid.currentTime < 0.1) {
-                try { vid.currentTime = 0.1; } catch (e) {}
-            }
-        }, { once: true });
-    });
-}
-
-function openImageModal(src) {
-    const modal = document.getElementById("mediaModal");
-    const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<img src="' + src + '" alt="">';
-    document.body.classList.add("modal-open");
-    modal.classList.add("open");
-}
-
-function openVideoModal(src) {
-    const modal = document.getElementById("mediaModal");
-    const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
-    document.body.classList.add("modal-open");
-    modal.classList.add("open");
-}
-
-function closeMediaModal(event, force) {
-    if (force || event.target.id === "mediaModal") {
-        const modal = document.getElementById("mediaModal");
-        const box = document.getElementById("mediaModalContent");
-        const vid = box.querySelector("video");
-        if (vid) vid.pause();
-        box.innerHTML = "";
-        modal.classList.remove("open");
-        document.body.classList.remove("modal-open");
-    }
-}
-
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-function addToCart(product) {
-    cart = JSON.parse(localStorage.getItem("cart")) || [];
-    cart.push(product);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    showMiniCart();
-
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-    alert("✅ " + product + " " + t.addedToCart);
-}
-
-function showMiniCart() {
-    cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const box = document.getElementById("mini-cart");
-    if (!box) return;
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-
-    if (cart.length === 0) {
-        box.innerHTML = t.emptyCart;
-        return;
-    }
-    box.innerHTML = "";
-    cart.forEach(function(item, index) {
-        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
-    });
-}
-
-function removeItem(index) {
-    cart = JSON.parse(localStorage.getItem("cart")) || [];
-    cart.splice(index, 1);
-    localStorage.setItem("cart", JSON.stringify(cart));
-    showMiniCart();
-}
-
-window.addEventListener("load", function() {
-    translatePage();
-    showMiniCart();
-    forceVideoFrames();
-});
-
-window.addEventListener("pageshow", function() {
-    translatePage();
-    showMiniCart();
-    forceVideoFrames();
-});
-</script>
-</body>
-</html>
+.btn-
