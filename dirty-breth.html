@@ -6,6 +6,7 @@
 <title>DIRTY BRETH - Oasis del Sur</title>
 <link rel="stylesheet" href="style.css">
 
+<!-- FONT LUXURY & PREMIUM FROM GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -108,6 +109,9 @@
     text-align: center;
     margin: 25px 0 20px 0;
     width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .quantity-title {
@@ -126,9 +130,10 @@
     width: 100%;
 }
 
+/* GRIGLIA FORMATI A 2 COLONNE */
 .sizes {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     width: 100%;
 }
@@ -142,9 +147,9 @@
     border-radius: 14px;
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
-    padding: 14px 18px;
+    padding: 14px 16px;
     text-align: left;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -272,6 +277,10 @@
         font-size: 20px;
         letter-spacing: 2px;
     }
+    .sizes button {
+        font-size: 14px;
+        padding: 12px 14px;
+    }
 }
 </style>
 </head>
@@ -292,7 +301,15 @@
     </div>
 
     <div class="product">
-        <div class="media-grid" id="mediaGrid"></div>
+        <!-- PRIMA LE 4 FOTO, POI I 2 VIDEO -->
+        <div class="media-grid" id="mediaGrid">
+            <img src="1.jpeg" alt="DIRTY BRETH 1" class="product-image" loading="lazy">
+            <img src="2.jpeg" alt="DIRTY BRETH 2" class="product-image" loading="lazy">
+            <img src="3.jpeg" alt="DIRTY BRETH 3" class="product-image" loading="lazy">
+            <img src="dirth bretch.jpeg" alt="DIRTY BRETH" class="product-image" loading="lazy">
+            <video src="4.mp4" class="product-video" controls playsinline muted preload="metadata"></video>
+            <video src="5.mp4" class="product-video" controls playsinline muted preload="metadata"></video>
+        </div>
 
         <div class="quantity-section">
             <div class="quantity-title" id="choose" data-translate="chooseQuantity">
@@ -304,6 +321,7 @@
                 <button onclick="addToCart('DIRTY BRETH - 50g')">50g</button>
                 <button onclick="addToCart('DIRTY BRETH - 100g')">100g</button>
                 <button onclick="addToCart('DIRTY BRETH - 500g')">500g</button>
+                <button onclick="addToCart('DIRTY BRETH - 1kg')">1kg</button>
             </div>
         </div>
     </div>
@@ -336,7 +354,8 @@ const translations = {
         emptyCart: "Carrello vuoto",
         goToCart: "Vai al carrello",
         backToMenu: "Torna al menu",
-        addedToCart: "aggiunto al carrello"
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
     },
     en: {
         backTo73u: "← Back",
@@ -345,7 +364,8 @@ const translations = {
         emptyCart: "Empty cart",
         goToCart: "Go to cart",
         backToMenu: "Back to menu",
-        addedToCart: "added to cart"
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
     },
     es: {
         backTo73u: "← Atrás",
@@ -354,7 +374,8 @@ const translations = {
         emptyCart: "Carrito vacío",
         goToCart: "Ir al carrito",
         backToMenu: "Volver al menú",
-        addedToCart: "añadido al carrito"
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
     },
     de: {
         backTo73u: "← Zurück",
@@ -363,7 +384,8 @@ const translations = {
         emptyCart: "Warenkorb leer",
         goToCart: "Zum Warenkorb",
         backToMenu: "Zurück zum Menü",
-        addedToCart: "zum Warenkorb hinzugefügt"
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
     }
 };
 
@@ -387,6 +409,7 @@ function translatePage() {
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 function addToCart(product) {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
     cart.push(product);
     localStorage.setItem("cart", JSON.stringify(cart));
     showMiniCart();
@@ -396,6 +419,7 @@ function addToCart(product) {
 }
 
 function showMiniCart() {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
     const box = document.getElementById("mini-cart");
     if (!box) return;
     const lang = getLanguage();
@@ -407,11 +431,12 @@ function showMiniCart() {
     }
     box.innerHTML = "";
     cart.forEach(function(item, index) {
-        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button onclick="removeItem(' + index + ')">❌ Rimuovi</button></div>';
+        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
     });
 }
 
 function removeItem(index) {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
     cart.splice(index, 1);
     localStorage.setItem("cart", JSON.stringify(cart));
     showMiniCart();
