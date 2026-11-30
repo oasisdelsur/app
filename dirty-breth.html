@@ -16,15 +16,17 @@
 }
 
 html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100dvh;
-    overflow-x: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
     background: #060b07 !important;
-    color: #ffffff;
+    color: #ffffff !important;
     font-family: 'Montserrat', sans-serif;
     -webkit-text-size-adjust: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 body.modal-open .back-button {
@@ -32,22 +34,53 @@ body.modal-open .back-button {
 }
 
 .back-button {
+    display: block !important;
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
     padding: max(10px, env(safe-area-inset-top)) 10px 6px 10px;
+    position: relative;
+    z-index: 3;
+}
+
+.back-button a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(16, 28, 19, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
 }
 
 .container {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
     padding: 0 8px calc(24px + env(safe-area-inset-bottom)) 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.product {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100%;
 }
 
 .media-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px;
     width: 100%;
     margin: 8px auto 12px auto;
@@ -56,25 +89,28 @@ body.modal-open .back-button {
 }
 
 .video-card {
-    background: rgba(13, 22, 15, 0.92);
-    border: 1px solid rgba(76, 175, 80, 0.32);
+    background: rgba(13, 22, 15, 0.95);
+    border: 1px solid rgba(76, 175, 80, 0.35);
     border-radius: 14px;
     padding: 6px;
     min-width: 0;
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     justify-content: space-between;
 }
 
 .product-image, .product-video {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    height: auto;
-    display: block;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     border-radius: 14px;
     object-fit: cover;
     object-position: center;
-    background-color: #000000;
+    background-color: #101912;
+    border: 1px solid rgba(76, 175, 80, 0.28);
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
@@ -88,9 +124,9 @@ body.modal-open .back-button {
     margin-top: 6px;
     padding: 8px 6px;
     border-radius: 9px;
-    background: rgba(23, 43, 27, 0.92);
+    background: rgba(23, 43, 27, 0.95);
     border: 1px solid rgba(76, 175, 80, 0.35);
-    color: #ffffff;
+    color: #ffffff !important;
     font-size: 10px;
     font-weight: 800;
     text-align: center;
@@ -99,6 +135,9 @@ body.modal-open .back-button {
 }
 
 .quantity-section {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
     text-align: center;
     margin: 12px auto 16px auto;
     width: 100%;
@@ -110,7 +149,7 @@ body.modal-open .back-button {
     font-family: 'Montserrat', sans-serif;
     font-size: 13px;
     font-weight: 800;
-    color: #ffffff;
+    color: #ffffff !important;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -123,8 +162,8 @@ body.modal-open .back-button {
 }
 
 .sizes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px;
     width: 100%;
 }
@@ -132,19 +171,19 @@ body.modal-open .back-button {
 .sizes button {
     width: 100%;
     min-width: 0;
-    background: rgba(15, 30, 18, 0.85);
+    background: rgba(15, 30, 18, 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(76, 175, 80, 0.4);
+    border: 1px solid rgba(76, 175, 80, 0.45);
     border-radius: 12px;
-    color: #ffffff;
+    color: #ffffff !important;
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
     font-weight: 800;
     padding: 11px 12px;
     text-align: left;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: all 0.2s ease;
     display: flex;
     justify-content: space-between;
@@ -173,7 +212,7 @@ body.modal-open .back-button {
     z-index: 2;
     max-width: 600px;
     width: 100%;
-    background: rgba(10, 20, 12, 0.92);
+    background: rgba(10, 20, 12, 0.95);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(50, 205, 50, 0.35);
@@ -188,7 +227,7 @@ body.modal-open .back-button {
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: #4CAF50;
+    color: #4CAF50 !important;
     text-transform: uppercase;
     display: flex;
     align-items: center;
@@ -200,7 +239,7 @@ body.modal-open .back-button {
 
 #mini-cart {
     font-size: 13px;
-    color: #e0e0e0;
+    color: #e0e0e0 !important;
     margin-bottom: 14px;
 }
 
@@ -219,7 +258,7 @@ body.modal-open .back-button {
 .cart-item-row button {
     flex-shrink: 0;
     background: rgba(255, 59, 48, 0.15);
-    color: #ff453a;
+    color: #ff453a !important;
     border: 1px solid rgba(255, 59, 48, 0.3);
     border-radius: 20px;
     padding: 5px 12px;
@@ -231,7 +270,7 @@ body.modal-open .back-button {
 
 .cart-item-row button:hover {
     background: #ff3b30;
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .cart-actions-integrated {
@@ -248,4 +287,325 @@ body.modal-open .back-button {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: rgba(255, 255, 255
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 12px 8px;
+    color: #fff !important;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-action-int.primary {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    border: 1px solid rgba(76, 175, 80, 0.5);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+}
+
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.media-modal.open {
+    display: flex !important;
+}
+
+.media-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-modal-content img,
+.media-modal-content video {
+    width: 100%;
+    max-height: 86dvh;
+    border-radius: 14px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(20, 20, 20, 0.88);
+    color: #fff !important;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<div class="back-button">
+    <a href="higlandterps-73u.html" id="back" data-translate="backTo73u">
+        ← Indietro
+    </a>
+</div>
+
+<div class="container">
+    <div class="product">
+        <div class="media-grid" id="mediaGrid">
+            <img src="dirth bretch.jpeg" alt="DIRTY BRETH" class="product-image" loading="eager">
+            <img src="1.jpeg" alt="DIRTY BRETH 1" class="product-image" loading="eager">
+            <img src="2.jpeg" alt="DIRTY BRETH 2" class="product-image" loading="eager">
+            <img src="3.jpeg" alt="DIRTY BRETH 3" class="product-image" loading="eager">
+
+            <div class="video-card">
+                <video src="4.mp4#t=0.1" data-video="4.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="video-label">VIDEO 1</div>
+            </div>
+
+            <div class="video-card">
+                <video src="5.mp4#t=0.1" data-video="5.mp4" class="product-video" playsinline muted loop preload="auto"></video>
+                <div class="video-label">VIDEO 2</div>
+            </div>
+        </div>
+
+        <div class="quantity-section">
+            <div class="quantity-title" id="choose" data-translate="chooseQuantity">
+                FORMATI DISPONIBILI 👇
+            </div>
+            <div class="sizes">
+                <button type="button" onclick="addToCart('DIRTY BRETH - 10g')">10g</button>
+                <button type="button" onclick="addToCart('DIRTY BRETH - 20g')">20g</button>
+                <button type="button" onclick="addToCart('DIRTY BRETH - 50g')">50g</button>
+                <button type="button" onclick="addToCart('DIRTY BRETH - 100g')">100g</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-card" id="cart-section">
+        <div class="cart-title-custom">
+            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
+        </div>
+        <div id="mini-cart">
+            <span data-translate="emptyCart">Carrello vuoto</span>
+        </div>
+
+        <div class="cart-actions-integrated">
+            <a href="spedizione.html" class="btn-action-int primary" id="goCart">
+                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
+            </a>
+            <a href="shop.html" class="btn-action-int" id="goMenu">
+                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
+    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
+</div>
+
+<script>
+const translations = {
+    it: {
+        backTo73u: "← Indietro",
+        chooseQuantity: "FORMATI DISPONIBILI 👇",
+        cartTitle: "CARRELLO",
+        emptyCart: "Carrello vuoto",
+        goToCart: "Vai al carrello",
+        backToMenu: "Torna al menu",
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
+    },
+    en: {
+        backTo73u: "← Back",
+        chooseQuantity: "AVAILABLE SIZES 👇",
+        cartTitle: "CART",
+        emptyCart: "Empty cart",
+        goToCart: "Go to cart",
+        backToMenu: "Back to menu",
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
+    },
+    es: {
+        backTo73u: "← Atrás",
+        chooseQuantity: "FORMATOS DISPONIBLES 👇",
+        cartTitle: "CARRITO",
+        emptyCart: "Carrito vacío",
+        goToCart: "Ir al carrito",
+        backToMenu: "Volver al menú",
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
+    },
+    de: {
+        backTo73u: "← Zurück",
+        chooseQuantity: "VERFÜGBARE GRÖSSEN 👇",
+        cartTitle: "WARENKORB",
+        emptyCart: "Warenkorb leer",
+        goToCart: "Zum Warenkorb",
+        backToMenu: "Zurück zum Menü",
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
+    }
+};
+
+function getLanguage() {
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
+}
+
+function translatePage() {
+    const lang = getLanguage();
+    const texts = translations[lang] || translations.it;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-translate]").forEach(function(el) {
+        const key = el.getAttribute("data-translate");
+        if (texts[key]) {
+            el.textContent = texts[key];
+        }
+    });
+}
+
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<img src="' + src + '" alt="">';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function closeMediaModal(event, force) {
+    if (force || event.target.id === "mediaModal") {
+        const modal = document.getElementById("mediaModal");
+        const box = document.getElementById("mediaModalContent");
+        const vid = box.querySelector("video");
+        if (vid) vid.pause();
+        box.innerHTML = "";
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function bindMediaClicks() {
+    document.querySelectorAll(".product-image").forEach(function(img) {
+        img.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = img.getAttribute("src");
+            if (rawSrc) openImageModal(rawSrc);
+        });
+        img.addEventListener("error", function() {
+            img.style.minHeight = "160px";
+            img.style.background = "#18261b";
+        }, { once: true });
+    });
+
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        vid.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+        vid.addEventListener("loadeddata", function() {
+            if (vid.currentTime < 0.1) {
+                try { vid.currentTime = 0.1; } catch (e) {}
+            }
+        }, { once: true });
+    });
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writeCart(nextCart) {
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
+    box.innerHTML = "";
+    cart.forEach(function(item, index) {
+        box.innerHTML += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
+    });
+}
+
+function removeItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    writeCart(cart);
+    showMiniCart();
+}
+
+function initDirtyPage() {
+    translatePage();
+    showMiniCart();
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", initDirtyPage);
+} else {
+    initDirtyPage();
+}
+window.addEventListener("pageshow", initDirtyPage);
+</script>
+</body>
+</html>
