@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KUSH MINT - Oasis del Sur</title>
+
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    background-color: #060b07 !important;
+    color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.modal-open .back-button {
+    display: none !important;
+}
+
+.back-button {
+    display: block !important;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: max(10px, env(safe-area-inset-top)) 10px 6px 10px;
+    position: relative;
+    z-index: 3;
+}
+
+.back-button a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background-color: #101c13;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.container {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 8px calc(24px + env(safe-area-inset-bottom)) 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.product {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100%;
+}
+
+.media-grid {
+    display: grid !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    width: 100%;
+    margin: 8px auto 12px auto;
+    position: relative;
+    z-index: 2;
+}
+
+.media-slot, .video-card {
+    background-color: #0d160f;
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    border-radius: 14px;
+    padding: 6px;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-image, .product-video {
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center;
+    background-color: #101912;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.media-error-note {
+    display: none;
+    margin-top: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: #2b1111;
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    word-break: break-all;
+}
+
+.video-label {
+    margin-top: 6px;
+    padding: 8px 6px;
+    border-radius: 9px;
+    background-color: #172b1b;
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    color: #ffffff !important;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.quantity-section {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-align: center;
+    margin: 12px auto 16px auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.quantity-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.sizes {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px;
+    width: 100%;
+}
+
+.sizes button {
+    width: 100%;
+    min-width: 0;
+    background-color: #0f1e12;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+    border-radius: 12px;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 11px 12px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: auto;
+}
+
+.sizes button::after {
+    content: "＋";
+    font-size: 18px;
+    color: #4CAF50;
+}
+
+.sizes button:hover, .sizes button:active {
+    background-color: #1b5e20;
+    border-color: #66bb6a;
+}
+
+.cart-card {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    width: 100%;
+    background-color: #0a140c;
+    border: 1px solid rgba(50, 205, 50, 0.35);
+    border-radius: 22px;
+    padding: 18px;
+    margin: 16px auto 24px auto;
+}
+
+.cart-title-custom {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #4CAF50 !important;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+#mini-cart {
+    font-size: 13px;
+    color: #e0e0e0 !important;
+    margin-bottom: 14px;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background-color: #132116;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cart-item-row button {
+    flex-shrink: 0;
+    background-color: #361313;
+    color: #ff6b6b !important;
+    border: 1px solid rgba(255, 107, 107, 0.35);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cart-actions-integrated {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-action-int {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #132116;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 8px;
+    color: #fff !important;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.btn-action-int.primary {
+    background-color: #1e7e34;
+    border: 1px solid rgba(76, 175, 80, 0.55);
+}
+
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background-color: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.media-modal.open {
+    display: flex !important;
+}
+
+.media-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-modal-content img,
+.media-modal-content video {
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 14px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: #141414;
+    color: #fff !important;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<div class="back-button">
+    <a href="shop.html" id="back" data-translate="backToShop">
+        ← Indietro
+    </a>
+</div>
+
+<div class="container">
+    <div class="product">
+        <div class="media-grid" id="mediaGrid">
+            <div class="media-slot">
+                <img src="kush-mint-1.jpeg" alt="KUSH MINT 1" class="product-image" loading="eager">
+                <div class="media-error-note">File non trovato: kush-mint-1.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="kush-mint-2.jpeg" alt="KUSH MINT 2" class="product-image" loading="eager">
+                <div class="media-error-note">File non trovato: kush-mint-2.jpeg</div>
+            </div>
+
+            <div class="video-card">
+                <video src="kush-mint-1.mp4#t=0.1" data-video="kush-mint-1.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: kush-mint-1.mp4</div>
+                <div class="video-label">VIDEO 1</div>
+            </div>
+
+            <div class="video-card">
+                <video src="kush-mint-2.mp4#t=0.1" data-video="kush-mint-2.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: kush-mint-2.mp4</div>
+                <div class="video-label">VIDEO 2</div>
+            </div>
+        </div>
+
+        <div class="quantity-section">
+            <div class="quantity-title" id="choose" data-translate="chooseQuantity">
+                FORMATI DISPONIBILI 👇
+            </div>
+            <div class="sizes">
+                <button type="button" onclick="addToCart('KUSH MINT - 10g')">10g</button>
+                <button type="button" onclick="addToCart('KUSH MINT - 20g')">20g</button>
+                <button type="button" onclick="addToCart('KUSH MINT - 50g')">50g</button>
+                <button type="button" onclick="addToCart('KUSH MINT - 100g')">100g</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-card" id="cart-section">
+        <div class="cart-title-custom">
+            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
+        </div>
+        <div id="mini-cart">
+            <span data-translate="emptyCart">Carrello vuoto</span>
+        </div>
+
+        <div class="cart-actions-integrated">
+            <a href="shop.html#cart-section" class="btn-action-int primary" id="goCart">
+                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
+            </a>
+            <a href="shop.html" class="btn-action-int" id="goMenu">
+                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
+    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
+</div>
+
+<script>
+const translations = {
+    it: {
+        backToShop: "← Indietro",
+        chooseQuantity: "FORMATI DISPONIBILI 👇",
+        cartTitle: "CARRELLO",
+        emptyCart: "Carrello vuoto",
+        goToCart: "Vai al carrello",
+        backToMenu: "Torna al menu",
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
+    },
+    en: {
+        backToShop: "← Back",
+        chooseQuantity: "AVAILABLE SIZES 👇",
+        cartTitle: "CART",
+        emptyCart: "Empty cart",
+        goToCart: "Go to cart",
+        backToMenu: "Back to menu",
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
+    },
+    es: {
+        backToShop: "← Atrás",
+        chooseQuantity: "FORMATOS DISPONIBLES 👇",
+        cartTitle: "CARRITO",
+        emptyCart: "Carrito vacío",
+        goToCart: "Ir al carrito",
+        backToMenu: "Volver al menú",
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
+    },
+    de: {
+        backToShop: "← Zurück",
+        chooseQuantity: "VERFÜGBARE GRÖSSEN 👇",
+        cartTitle: "WARENKORB",
+        emptyCart: "Warenkorb leer",
+        goToCart: "Zum Warenkorb",
+        backToMenu: "Zurück zum Menü",
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
+    }
+};
+
+function getLanguage() {
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
+}
+
+function translatePage() {
+    const lang = getLanguage();
+    const texts = translations[lang] || translations.it;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-translate]").forEach(function(el) {
+        const key = el.getAttribute("data-translate");
+        if (texts[key]) {
+            el.textContent = texts[key];
+        }
+    });
+}
+
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<img src="' + src + '" alt="">';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
+function closeMediaModal(event, force) {
+    if (force || event.target.id === "mediaModal") {
+        const modal = document.getElementById("mediaModal");
+        const box = document.getElementById("mediaModalContent");
+        const vid = box.querySelector("video");
+        if (vid) vid.pause();
+        box.innerHTML = "";
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function bindMediaClicks() {
+    document.querySelectorAll(".product-image").forEach(function(img) {
+        img.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = img.getAttribute("src");
+            if (rawSrc) openImageModal(rawSrc);
+        });
+        img.addEventListener("error", function() {
+            const slot = img.closest(".media-slot");
+            const note = slot ? slot.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        vid.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+        vid.addEventListener("loadeddata", function() {
+            if (vid.currentTime < 0.1) {
+                try { vid.currentTime = 0.1; } catch (e) {}
+            }
+        }, { once: true });
+        vid.addEventListener("error", function() {
+            const card = vid.closest(".video-card");
+            const note = card ? card.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writeCart(nextCart) {
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
+    let html = "";
+    cart.forEach(function(item, index) {
+        html += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
+    });
+    box.innerHTML = html;
+}
+
+function removeItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    writeCart(cart);
+    showMiniCart();
+}
+
+function initKushMintPage() {
+    translatePage();
+    showMiniCart();
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initKushMintPage);
+} else {
+    initKushMintPage();
+}
+window.addEventListener("pageshow", initKushMintPage);
+</script>
+</body>
+</html>
