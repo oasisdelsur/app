@@ -83,13 +83,7 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
-.media-slot {
-    position: relative;
-    width: 100%;
-    min-width: 0;
-}
-
-.video-card {
+.media-slot, .video-card {
     background-color: #0d160f;
     border: 1px solid rgba(76, 175, 80, 0.35);
     border-radius: 14px;
@@ -107,11 +101,10 @@ body.modal-open .back-button {
     display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
-    border-radius: 14px;
+    border-radius: 10px;
     object-fit: cover;
     object-position: center;
     background-color: #101912;
-    border: 1px solid rgba(76, 175, 80, 0.28);
     cursor: pointer;
     pointer-events: auto;
     touch-action: manipulation;
@@ -119,8 +112,8 @@ body.modal-open .back-button {
 
 .media-error-note {
     display: none;
-    margin-top: 4px;
-    padding: 5px 6px;
+    margin-top: 6px;
+    padding: 6px;
     border-radius: 8px;
     background-color: #2b1111;
     border: 1px solid rgba(248, 113, 113, 0.5);
@@ -129,10 +122,6 @@ body.modal-open .back-button {
     font-weight: 700;
     text-align: center;
     word-break: break-all;
-}
-
-.video-card .product-video {
-    border-radius: 10px;
 }
 
 .video-label {
@@ -367,39 +356,39 @@ body.modal-open .back-button {
         <div class="media-grid" id="mediaGrid">
             <div class="media-slot">
                 <img src="11.jpeg" alt="ZUNZET 1" class="product-image" loading="eager">
-                <div class="media-error-note">Manca: 11.jpeg</div>
+                <div class="media-error-note">File non trovato: 11.jpeg</div>
             </div>
 
             <div class="media-slot">
                 <img src="2122.jpeg" alt="ZUNZET 2" class="product-image" loading="eager">
-                <div class="media-error-note">Manca: 2122.jpeg</div>
+                <div class="media-error-note">File non trovato: 2122.jpeg</div>
             </div>
 
             <div class="media-slot">
                 <img src="3131.jpeg" alt="ZUNZET 3" class="product-image" loading="eager">
-                <div class="media-error-note">Manca: 3131.jpeg</div>
+                <div class="media-error-note">File non trovato: 3131.jpeg</div>
             </div>
 
             <div class="media-slot">
                 <img src="WhatsApp Image 2026-12-03 at 16.30.18.jpeg" alt="ZUNZET 4" class="product-image" loading="eager">
-                <div class="media-error-note">Manca: WhatsApp Image 2026-12-03 at 16.30.18.jpeg</div>
+                <div class="media-error-note">File non trovato: WhatsApp Image 2026-12-03 at 16.30.18.jpeg</div>
             </div>
 
             <div class="video-card">
-                <video src="111222.mp4#t=0.1" data-video="111222.mp4" class="product-video" playsinline muted loop preload="auto"></video>
-                <div class="media-error-note">Manca video: 111222.mp4</div>
+                <video src="111222.mp4#t=0.1" data-video="111222.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: 111222.mp4</div>
                 <div class="video-label">VIDEO 1</div>
             </div>
 
             <div class="video-card">
-                <video src="242412.mp4#t=0.1" data-video="242412.mp4" class="product-video" playsinline muted loop preload="auto"></video>
-                <div class="media-error-note">Manca video: 242412.mp4</div>
+                <video src="242412.mp4#t=0.1" data-video="242412.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: 242412.mp4</div>
                 <div class="video-label">VIDEO 2</div>
             </div>
 
             <div class="video-card">
-                <video src="24124214.mp4#t=0.1" data-video="24124214.mp4" class="product-video" playsinline muted loop preload="auto"></video>
-                <div class="media-error-note">Manca video: 24124214.mp4</div>
+                <video src="24124214.mp4#t=0.1" data-video="24124214.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: 24124214.mp4</div>
                 <div class="video-label">VIDEO 3</div>
             </div>
         </div>
@@ -426,7 +415,7 @@ body.modal-open .back-button {
         </div>
 
         <div class="cart-actions-integrated">
-            <a href="delivery.html" class="btn-action-int primary" id="goCart">
+            <a href="shop.html#cart-section" class="btn-action-int primary" id="goCart">
                 <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
             </a>
             <a href="shop.html" class="btn-action-int" id="goMenu">
@@ -543,8 +532,6 @@ function bindMediaClicks() {
             if (rawSrc) openImageModal(rawSrc);
         });
         img.addEventListener("error", function() {
-            img.style.minHeight = "140px";
-            img.style.background = "#18261b";
             const slot = img.closest(".media-slot");
             const note = slot ? slot.querySelector(".media-error-note") : null;
             if (note) note.style.display = "block";
