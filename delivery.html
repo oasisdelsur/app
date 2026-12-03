@@ -11,24 +11,24 @@
 }
 
 html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    min-height: 100dvh !important;
-    overflow-x: hidden !important;
-    background: #060b07 !important;
-    color: #ffffff !important;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: #060b07;
+    color: #ffffff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-text-size-adjust: 100%;
-    opacity: 1 !important;
-    visibility: visible !important;
+    opacity: 1;
+    visibility: visible;
 }
 
 .back-button {
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-    padding: max(12px, env(safe-area-inset-top)) 12px 6px 12px;
+    padding: 12px 12px 6px 12px;
 }
 
 .back-button a {
@@ -37,9 +37,9 @@ html, body {
     gap: 6px;
     padding: 8px 14px;
     border-radius: 12px;
-    background: rgba(16, 28, 19, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #ffffff !important;
+    background-color: #101c13;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
     text-decoration: none;
     font-weight: 800;
     font-size: 12px;
@@ -49,29 +49,26 @@ html, body {
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-    padding: 6px 10px calc(28px + env(safe-area-inset-bottom)) 10px;
+    padding: 6px 10px 32px 10px;
 }
 
 .glass-card {
-    background: rgba(10, 20, 12, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(76, 175, 80, 0.35);
-    border-radius: 22px;
-    padding: 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 0 22px rgba(50, 205, 50, 0.12), inset 0 0 14px rgba(50, 205, 50, 0.05);
+    background-color: #0c180f;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
 }
 
 .card-title {
     font-size: 14px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    color: #4CAF50 !important;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #4CAF50;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -79,7 +76,7 @@ html, body {
 
 #order-cart-list {
     font-size: 13px;
-    color: #e6f0e8 !important;
+    color: #e6f0e8;
 }
 
 .cart-item-row {
@@ -87,15 +84,310 @@ html, body {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.04);
+    background-color: #142418;
     padding: 10px 12px;
     border-radius: 12px;
     margin-bottom: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cart-item-row button {
     flex-shrink: 0;
-    background: rgba(255, 59, 48, 0.16);
-    color: #ff453a !important;
-    border:
+    background-color: #361313;
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    border-radius: 16px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.field-group {
+    margin-bottom: 12px;
+}
+
+.field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #c8e6c9;
+    margin-bottom: 6px;
+}
+
+.field-input,
+.field-textarea {
+    width: 100%;
+    background-color: #112015;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.field-textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.btn-telegram {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #1e7e34;
+    border: 1px solid #4CAF50;
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btc-box {
+    background-color: #1a1306;
+    border: 1px solid rgba(247, 147, 26, 0.55);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.btc-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #f7931a;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btc-desc {
+    font-size: 12px;
+    color: #f3e5ab;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.btn-btc {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #c26a08;
+    border: 1px solid #f7931a;
+    border-radius: 14px;
+    padding: 13px 16px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.secondary-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-secondary {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #121f15;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 12px 10px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.status-msg {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ff8a80;
+    min-height: 16px;
+}
+
+@media (max-width: 480px) {
+    .row-2 {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="back-button">
+    <a href="shop.html" id="back" data-translate="backToShop">← Indietro</a>
+</div>
+
+<div class="container">
+    <div class="glass-card">
+        <div class="card-title">
+            <span data-translate="cartSummaryTitle">RIEPILOGO ORDINE</span>
+            <span>🛒</span>
+        </div>
+        <div id="order-cart-list">Nessun prodotto nel carrello.</div>
+    </div>
+
+    <div class="glass-card">
+        <div class="card-title">
+            <span data-translate="deliveryDetailsTitle">DATI RITIRO / CONSEGNA</span>
+            <span>📍</span>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label" for="streetInput" data-translate="streetLabel">Via / Indirizzo o punto ritiro</label>
+            <input type="text" id="streetInput" class="field-input" placeholder="Es. Via Roma 12, Piano 2...">
+        </div>
+
+        <div class="row-2">
+            <div class="field-group">
+                <label class="field-label" for="dayInput" data-translate="dayLabel">Giorno</label>
+                <input type="date" id="dayInput" class="field-input">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="timeInput" data-translate="timeLabel">Orario ritiro / consegna</label>
+                <input type="text" id="timeInput" class="field-input" placeholder="Es. 18:30 - 19:00">
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label" for="notesInput" data-translate="notesLabel">Note aggiuntive</label>
+            <textarea id="notesInput" class="field-textarea" placeholder="Citofono, dettagli ritiro, ecc."></textarea>
+        </div>
+
+        <button type="button" class="btn-telegram" onclick="sendOrderToTelegram()">
+            <span>✈️</span>
+            <span data-translate="sendTelegramBtn">Invia ordine su Telegram</span>
+        </button>
+        <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <div class="btc-box">
+        <div class="btc-title">
+            <span>₿</span>
+            <span data-translate="btcTitle">PAGAMENTO IN BITCOIN</span>
+        </div>
+        <div class="btc-desc" data-translate="btcDesc">
+            Apri la pagina dedicata al pagamento Bitcoin per completare o verificare il saldo.
+        </div>
+        <a href="bitcoin.html" class="btn-btc" onclick="saveDraftBeforeBtc()">
+            <span>₿</span>
+            <span data-translate="openBtcPageBtn">Paga con Bitcoin</span>
+        </a>
+    </div>
+
+    <div class="secondary-actions">
+        <a href="shop.html" class="btn-secondary">
+            <span>🏠</span>
+            <span data-translate="backToMenu">Torna al menu</span>
+        </a>
+    </div>
+</div>
+
+<script>
+const TELEGRAM_USERNAME = "wordex17";
+
+const translations = {
+    it: {
+        backToShop: "← Indietro",
+        cartSummaryTitle: "RIEPILOGO ORDINE",
+        deliveryDetailsTitle: "DATI RITIRO / CONSEGNA",
+        streetLabel: "Via / Indirizzo o punto ritiro",
+        streetPlaceholder: "Es. Via Roma 12, Piano 2...",
+        dayLabel: "Giorno",
+        timeLabel: "Orario ritiro / consegna",
+        timePlaceholder: "Es. 18:30 - 19:00",
+        notesLabel: "Note aggiuntive",
+        notesPlaceholder: "Citofono, dettagli ritiro, ecc.",
+        sendTelegramBtn: "Invia ordine su Telegram",
+        btcTitle: "PAGAMENTO IN BITCOIN",
+        btcDesc: "Apri la pagina dedicata al pagamento Bitcoin per completare o verificare il saldo.",
+        openBtcPageBtn: "Paga con Bitcoin",
+        backToMenu: "Torna al menu",
+        emptyCart: "Nessun prodotto nel carrello.",
+        removeBtn: "❌ Rimuovi",
+        errEmptyCart: "Aggiungi almeno un prodotto prima di inviare l'ordine.",
+        errMissingFields: "Compila almeno Via/Indirizzo, Giorno e Orario."
+    },
+    en: {
+        backToShop: "← Back",
+        cartSummaryTitle: "ORDER SUMMARY",
+        deliveryDetailsTitle: "PICKUP / DELIVERY DETAILS",
+        streetLabel: "Street / Address or pickup point",
+        streetPlaceholder: "E.g. Main Street 12, Apt 2...",
+        dayLabel: "Day",
+        timeLabel: "Pickup / delivery time",
+        timePlaceholder: "E.g. 18:30 - 19:00",
+        notesLabel: "Additional notes",
+        notesPlaceholder: "Buzzer, pickup details, etc.",
+        sendTelegramBtn: "Send order on Telegram",
+        btcTitle: "BITCOIN PAYMENT",
+        btcDesc: "Open the dedicated Bitcoin payment page to complete or check payment details.",
+        openBtcPageBtn: "Pay with Bitcoin",
+        backToMenu: "Back to menu",
+        emptyCart: "No items in cart.",
+        removeBtn: "❌ Remove",
+        errEmptyCart: "Add at least one item before sending the order.",
+        errMissingFields: "Please fill in Street/Address, Day, and Time."
+    },
+    es: {
+        backToShop: "← Atrás",
+        cartSummaryTitle: "RESUMEN DEL PEDIDO",
+        deliveryDetailsTitle: "DATOS DE RECOGIDA / ENTREGA",
+        streetLabel: "Calle / Dirección o punto de recogida",
+        streetPlaceholder: "Ej. Calle Mayor 12, Piso 2...",
+        dayLabel: "Día",
+        timeLabel: "Hora de recogida / entrega",
+        timePlaceholder: "Ej. 18:30 - 19:00",
+        notesLabel: "Notas adicionales",
+        notesPlaceholder: "Portero, detalles de recogida, etc.",
+        sendTelegramBtn: "Enviar pedido por Telegram",
+        btcTitle: "PAGO EN BITCOIN",
+        btcDesc: "Abre la página dedicada al pago en Bitcoin para continuar.",
+        openBtcPageBtn: "Pagar con Bitcoin",
+        backToMenu: "Volver al menú",
+        emptyCart: "No hay productos en el carrito.",
+        removeBtn: "❌ Quitar",
+        errEmptyCart: "Añade al menos un producto antes de enviar el pedido.",
+        errMissingFields: "Completa Calle/Dirección, Día y Hora."
+    },
+    de: {
+        backToShop: "← Zurück",
+        cartSummaryTitle: "BESTELLÜBERSICHT",
+        deliveryDetailsTitle: "ABHOL- / LIEFERDATEN",
+        streetLabel: "Straße / Adresse oder Abholort",
+        streetPlaceholder: "Z. B. Hauptstraße 12, Whg. 2...",
+        dayLabel: "Tag",
+        timeLabel: "Abhol- / Lieferzeit",
+        timePlaceholder: "Z. B. 18:30 - 19:00",
+        notesLabel: "Zusätzliche Hinweise",
+        notesPlaceholder: "Klingel, Abholdetails usw
