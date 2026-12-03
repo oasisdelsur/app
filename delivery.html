@@ -1,1 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DELIVERY - Oasis del Sur</title>
 
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    background: #060b07 !important;
+    color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.back-button {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) 12px 6px 12px;
+}
+
+.back-button a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(16, 28, 19, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 6px 10px calc(28px + env(safe-area-inset-bottom)) 10px;
+}
+
+.glass-card {
+    background: rgba(10, 20, 12, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 22px rgba(50, 205, 50, 0.12), inset 0 0 14px rgba(50, 205, 50, 0.05);
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #4CAF50 !important;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#order-cart-list {
+    font-size: 13px;
+    color: #e6f0e8 !important;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cart-item-row button {
+    flex-shrink: 0;
+    background: rgba(255, 59, 48, 0.16);
+    color: #ff453a !important;
+    border:
