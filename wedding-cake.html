@@ -83,7 +83,7 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
-.media-slot, .video-card {
+.video-card {
     background-color: #0d160f;
     border: 1px solid rgba(76, 175, 80, 0.35);
     border-radius: 14px;
@@ -94,7 +94,7 @@ body.modal-open .back-button {
     justify-content: space-between;
 }
 
-.product-image, .product-video {
+.product-video {
     width: 100% !important;
     aspect-ratio: 3 / 4 !important;
     height: auto !important;
@@ -314,7 +314,6 @@ body.modal-open .back-button {
     justify-content: center;
 }
 
-.media-modal-content img,
 .media-modal-content video {
     width: 100%;
     max-height: 85vh;
@@ -354,25 +353,15 @@ body.modal-open .back-button {
 <div class="container">
     <div class="product">
         <div class="media-grid" id="mediaGrid">
-            <div class="media-slot">
-                <img src="wedding-cake-1.jpeg" alt="WEDDING CAKE 1" class="product-image" loading="eager">
-                <div class="media-error-note">File non trovato: wedding-cake-1.jpeg</div>
-            </div>
-
-            <div class="media-slot">
-                <img src="wedding-cake-2.jpeg" alt="WEDDING CAKE 2" class="product-image" loading="eager">
-                <div class="media-error-note">File non trovato: wedding-cake-2.jpeg</div>
-            </div>
-
             <div class="video-card">
-                <video src="wedding-cake-1.mp4#t=0.1" data-video="wedding-cake-1.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
-                <div class="media-error-note">Video non trovato: wedding-cake-1.mp4</div>
+                <video src="WhatsApp Video 2026-12-11 at 12.28.53.mp4#t=0.1" data-video="WhatsApp Video 2026-12-11 at 12.28.53.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: WhatsApp Video 2026-12-11 at 12.28.53.mp4</div>
                 <div class="video-label">VIDEO 1</div>
             </div>
 
             <div class="video-card">
-                <video src="wedding-cake-2.mp4#t=0.1" data-video="wedding-cake-2.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
-                <div class="media-error-note">Video non trovato: wedding-cake-2.mp4</div>
+                <video src="WhatsApp Video 2026-12-11 at 12.28.54.mp4#t=0.1" data-video="WhatsApp Video 2026-12-11 at 12.28.54.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="media-error-note">Video non trovato: WhatsApp Video 2026-12-11 at 12.28.54.mp4</div>
                 <div class="video-label">VIDEO 2</div>
             </div>
         </div>
@@ -479,14 +468,6 @@ function translatePage() {
     });
 }
 
-function openImageModal(src) {
-    const modal = document.getElementById("mediaModal");
-    const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<img src="' + src + '" alt="">';
-    document.body.classList.add("modal-open");
-    modal.classList.add("open");
-}
-
 function openVideoModal(src) {
     const modal = document.getElementById("mediaModal");
     const box = document.getElementById("mediaModalContent");
@@ -503,108 +484,4 @@ function closeMediaModal(event, force) {
         if (vid) vid.pause();
         box.innerHTML = "";
         modal.classList.remove("open");
-        document.body.classList.remove("modal-open");
-    }
-}
-
-function bindMediaClicks() {
-    document.querySelectorAll(".product-image").forEach(function(img) {
-        img.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const rawSrc = img.getAttribute("src");
-            if (rawSrc) openImageModal(rawSrc);
-        });
-        img.addEventListener("error", function() {
-            const slot = img.closest(".media-slot");
-            const note = slot ? slot.querySelector(".media-error-note") : null;
-            if (note) note.style.display = "block";
-        }, { once: true });
-    });
-
-    document.querySelectorAll(".product-video").forEach(function(vid) {
-        vid.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
-            if (rawSrc) openVideoModal(rawSrc);
-        });
-        vid.addEventListener("loadeddata", function() {
-            if (vid.currentTime < 0.1) {
-                try { vid.currentTime = 0.1; } catch (e) {}
-            }
-        }, { once: true });
-        vid.addEventListener("error", function() {
-            const card = vid.closest(".video-card");
-            const note = card ? card.querySelector(".media-error-note") : null;
-            if (note) note.style.display = "block";
-        }, { once: true });
-    });
-}
-
-function readCart() {
-    try {
-        const raw = localStorage.getItem("cart");
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-        return [];
-    }
-}
-
-function writeCart(nextCart) {
-    try {
-        localStorage.setItem("cart", JSON.stringify(nextCart));
-    } catch (e) {}
-}
-
-function addToCart(product) {
-    const cart = readCart();
-    cart.push(product);
-    writeCart(cart);
-    showMiniCart();
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-    alert("✅ " + product + " " + t.addedToCart);
-}
-
-function showMiniCart() {
-    const cart = readCart();
-    const box = document.getElementById("mini-cart");
-    if (!box) return;
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-
-    if (cart.length === 0) {
-        box.innerHTML = "<span>" + t.emptyCart + "</span>";
-        return;
-    }
-    let html = "";
-    cart.forEach(function(item, index) {
-        html += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
-    });
-    box.innerHTML = html;
-}
-
-function removeItem(index) {
-    const cart = readCart();
-    cart.splice(index, 1);
-    writeCart(cart);
-    showMiniCart();
-}
-
-function initWeddingCakePage() {
-    translatePage();
-    showMiniCart();
-    bindMediaClicks();
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initWeddingCakePage);
-} else {
-    initWeddingCakePage();
-}
-window.addEventListener("pageshow", initWeddingCakePage);
-</script>
-</body>
-</html>
+        document
