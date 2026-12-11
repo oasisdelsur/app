@@ -219,6 +219,7 @@ body.modal-open .back-button {
     justify-content: space-between;
     align-items: center;
     pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .sizes button::after {
@@ -289,6 +290,7 @@ body.modal-open .back-button {
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .cart-actions-integrated {
@@ -406,50 +408,15 @@ body.modal-open .back-button {
             <div class="quantity-title" id="choose" data-translate="chooseQuantity">
                 FORMATI DISPONIBILI 👇
             </div>
-            <div class="sizes">
-                <button type="button" onclick="addToCart('AMARETTO - 10g')">10g</button>
-                <button type="button" onclick="addToCart('AMARETTO - 20g')">20g</button>
-                <button type="button" onclick="addToCart('AMARETTO - 50g')">50g</button>
-                <button type="button" onclick="addToCart('AMARETTO - 100g')">100g</button>
+            <div class="sizes" id="sizeButtons">
+                <button type="button" data-size="10g">10g</button>
+                <button type="button" data-size="20g">20g</button>
+                <button type="button" data-size="50g">50g</button>
+                <button type="button" data-size="100g">100g</button>
             </div>
         </div>
     </div>
 
     <div class="cart-card" id="cart-section">
         <div class="cart-title-custom">
-            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
-        </div>
-        <div id="mini-cart">
-            <span data-translate="emptyCart">Carrello vuoto</span>
-        </div>
-
-        <div class="cart-actions-integrated">
-            <a href="shop.html#cart-section" class="btn-action-int primary" id="goCart">
-                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
-            </a>
-            <a href="shop.html" class="btn-action-int" id="goMenu">
-                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
-            </a>
-        </div>
-    </div>
-</div>
-
-<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
-    <button type="button" id="closeModalBtn" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
-    <div class="media-modal-content" id="mediaModalContent" onclick="event.stopPropagation()"></div>
-</div>
-
-<script>
-const translations = {
-    it: {
-        backToWeed: "← Indietro",
-        chooseQuantity: "FORMATI DISPONIBILI 👇",
-        cartTitle: "CARRELLO",
-        emptyCart: "Carrello vuoto",
-        goToCart: "Vai al carrello",
-        backToMenu: "Torna al menu",
-        addedToCart: "aggiunto al carrello",
-        removeBtn: "❌ Rimuovi"
-    },
-    en: {
-        back
+            <span data-translate="cartTitle">CARRE
