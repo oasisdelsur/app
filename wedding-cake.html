@@ -94,20 +94,50 @@ body.modal-open .back-button {
     justify-content: space-between;
 }
 
+.video-trigger {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #101912;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
 .product-video {
     width: 100% !important;
-    aspect-ratio: 3 / 4 !important;
-    height: auto !important;
+    height: 100% !important;
     display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
-    border-radius: 10px;
     object-fit: cover;
     object-position: center;
-    background-color: #101912;
-    cursor: pointer;
-    pointer-events: auto;
-    touch-action: manipulation;
+    pointer-events: none;
+}
+
+.play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+.play-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(16, 28, 19, 0.88);
+    border: 1px solid rgba(76, 175, 80, 0.7);
+    color: #ffffff;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
 }
 
 .media-error-note {
@@ -319,7 +349,7 @@ body.modal-open .back-button {
     max-height: 85vh;
     border-radius: 14px;
     object-fit: contain;
-    background: transparent;
+    background: #000000;
 }
 
 .media-modal-close {
@@ -354,13 +384,19 @@ body.modal-open .back-button {
     <div class="product">
         <div class="media-grid" id="mediaGrid">
             <div class="video-card">
-                <video src="WhatsApp Video 2026-12-11 at 12.28.53.mp4#t=0.1" data-video="WhatsApp Video 2026-12-11 at 12.28.53.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="video-trigger" data-video-src="WhatsApp Video 2026-12-11 at 12.28.53.mp4">
+                    <video src="WhatsApp Video 2026-12-11 at 12.28.53.mp4#t=0.1" class="product-video" playsinline muted loop preload="metadata"></video>
+                    <div class="play-badge"><div class="play-circle">▶</div></div>
+                </div>
                 <div class="media-error-note">Video non trovato: WhatsApp Video 2026-12-11 at 12.28.53.mp4</div>
                 <div class="video-label">VIDEO 1</div>
             </div>
 
             <div class="video-card">
-                <video src="WhatsApp Video 2026-12-11 at 12.28.54.mp4#t=0.1" data-video="WhatsApp Video 2026-12-11 at 12.28.54.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <div class="video-trigger" data-video-src="WhatsApp Video 2026-12-11 at 12.28.54.mp4">
+                    <video src="WhatsApp Video 2026-12-11 at 12.28.54.mp4#t=0.1" class="product-video" playsinline muted loop preload="metadata"></video>
+                    <div class="play-badge"><div class="play-circle">▶</div></div>
+                </div>
                 <div class="media-error-note">Video non trovato: WhatsApp Video 2026-12-11 at 12.28.54.mp4</div>
                 <div class="video-label">VIDEO 2</div>
             </div>
@@ -399,8 +435,8 @@ body.modal-open .back-button {
 </div>
 
 <div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
-    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
-    <div class="media-modal-content" id="mediaModalContent"></div>
+    <button type="button" id="closeModalBtn" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+    <div class="media-modal-content" id="mediaModalContent" onclick="event.stopPropagation()"></div>
 </div>
 
 <script>
@@ -471,17 +507,152 @@ function translatePage() {
 function openVideoModal(src) {
     const modal = document.getElementById("mediaModal");
     const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    if (!modal || !box || !src) return;
+
+    box.innerHTML = "";
+    const vid = document.createElement("video");
+    vid.src = src;
+    vid.controls = true;
+    vid.autoplay = true;
+    vid.playsInline = true;
+    vid.setAttribute("playsinline", "");
+    box.appendChild(vid);
+
     document.body.classList.add("modal-open");
     modal.classList.add("open");
+
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function() {});
+    }
 }
 
 function closeMediaModal(event, force) {
-    if (force || event.target.id === "mediaModal") {
+    if (force || (event && event.target && event.target.id === "mediaModal")) {
         const modal = document.getElementById("mediaModal");
         const box = document.getElementById("mediaModalContent");
-        const vid = box.querySelector("video");
-        if (vid) vid.pause();
-        box.innerHTML = "";
-        modal.classList.remove("open");
-        document
+        if (box) {
+            const vid = box.querySelector("video");
+            if (vid) {
+                try { vid.pause(); } catch (e) {}
+                vid.removeAttribute("src");
+                vid.load();
+            }
+            box.innerHTML = "";
+        }
+        if (modal) modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+    }
+}
+
+function bindMediaClicks() {
+    document.querySelectorAll(".video-trigger").forEach(function(trigger) {
+        if (trigger.dataset.bound === "1") return;
+        trigger.dataset.bound = "1";
+
+        trigger.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = trigger.getAttribute("data-video-src");
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+
+        const vid = trigger.querySelector(".product-video");
+        if (vid) {
+            vid.addEventListener("loadeddata", function() {
+                if (vid.currentTime < 0.1) {
+                    try { vid.currentTime = 0.1; } catch (e) {}
+                }
+            }, { once: true });
+
+            vid.addEventListener("error", function() {
+                const card = trigger.closest(".video-card");
+                const note = card ? card.querySelector(".media-error-note") : null;
+                if (note) note.style.display = "block";
+            }, { once: true });
+        }
+    });
+
+    const closeBtn = document.getElementById("closeModalBtn");
+    if (closeBtn && closeBtn.dataset.bound !== "1") {
+        closeBtn.dataset.bound = "1";
+        closeBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMediaModal(e, true);
+        });
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeMediaModal(e, true);
+    }
+});
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function writeCart(nextCart) {
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
+    let html = "";
+    cart.forEach(function(item, index) {
+        html += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
+    });
+    box.innerHTML = html;
+}
+
+function removeItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    writeCart(cart);
+    showMiniCart();
+}
+
+function initWeddingCakePage() {
+    translatePage();
+    showMiniCart();
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initWeddingCakePage);
+} else {
+    initWeddingCakePage();
+}
+window.addEventListener("pageshow", initWeddingCakePage);
+</script>
+</body>
+</html>
