@@ -94,50 +94,20 @@ body.modal-open .back-button {
     justify-content: space-between;
 }
 
-.video-trigger {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border-radius: 10px;
-    overflow: hidden;
-    background-color: #101912;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
 .product-video {
     width: 100% !important;
-    height: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
     display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
+    border-radius: 10px;
     object-fit: cover;
     object-position: center;
-    pointer-events: none;
-}
-
-.play-badge {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.2);
-    pointer-events: none;
-}
-
-.play-circle {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(16, 28, 19, 0.88);
-    border: 1px solid rgba(76, 175, 80, 0.7);
-    color: #ffffff;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 3px;
+    background-color: #101912;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .media-error-note {
@@ -351,7 +321,7 @@ body.modal-open .back-button {
     max-height: 85vh;
     border-radius: 14px;
     object-fit: contain;
-    background: #000000;
+    background: transparent;
 }
 
 .media-modal-close {
@@ -386,19 +356,13 @@ body.modal-open .back-button {
     <div class="product">
         <div class="media-grid" id="mediaGrid">
             <div class="video-card">
-                <div class="video-trigger" data-video-src="amaretto video.mp4">
-                    <video src="amaretto video.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
-                    <div class="play-badge"><div class="play-circle">▶</div></div>
-                </div>
+                <video src="amaretto video.mp4" data-video="amaretto video.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
                 <div class="media-error-note">Video non trovato: amaretto video.mp4</div>
                 <div class="video-label">VIDEO 1</div>
             </div>
 
             <div class="video-card">
-                <div class="video-trigger" data-video-src="amaretto video 2.mp4">
-                    <video src="amaretto video 2.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
-                    <div class="play-badge"><div class="play-circle">▶</div></div>
-                </div>
+                <video src="amaretto video 2.mp4" data-video="amaretto video 2.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
                 <div class="media-error-note">Video non trovato: amaretto video 2.mp4</div>
                 <div class="video-label">VIDEO 2</div>
             </div>
@@ -408,15 +372,271 @@ body.modal-open .back-button {
             <div class="quantity-title" id="choose" data-translate="chooseQuantity">
                 FORMATI DISPONIBILI 👇
             </div>
-            <div class="sizes" id="sizeButtons">
-                <button type="button" data-size="10g">10g</button>
-                <button type="button" data-size="20g">20g</button>
-                <button type="button" data-size="50g">50g</button>
-                <button type="button" data-size="100g">100g</button>
+            <div class="sizes" id="amarettoSizes">
+                <button type="button" data-item="AMARETTO - 10g">10g</button>
+                <button type="button" data-item="AMARETTO - 20g">20g</button>
+                <button type="button" data-item="AMARETTO - 50g">50g</button>
+                <button type="button" data-item="AMARETTO - 100g">100g</button>
             </div>
         </div>
     </div>
 
     <div class="cart-card" id="cart-section">
         <div class="cart-title-custom">
-            <span data-translate="cartTitle">CARRE
+            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
+        </div>
+        <div id="mini-cart">
+            <span data-translate="emptyCart">Carrello vuoto</span>
+        </div>
+
+        <div class="cart-actions-integrated">
+            <a href="shop.html#cart-section" class="btn-action-int primary" id="goCart">
+                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
+            </a>
+            <a href="shop.html" class="btn-action-int" id="goMenu">
+                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="media-modal" id="mediaModal">
+    <button type="button" id="modalCloseBtn" class="media-modal-close">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
+</div>
+
+<script>
+const translations = {
+    it: {
+        backToWeed: "← Indietro",
+        chooseQuantity: "FORMATI DISPONIBILI 👇",
+        cartTitle: "CARRELLO",
+        emptyCart: "Carrello vuoto",
+        goToCart: "Vai al carrello",
+        backToMenu: "Torna al menu",
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
+    },
+    en: {
+        backToWeed: "← Back",
+        chooseQuantity: "AVAILABLE SIZES 👇",
+        cartTitle: "CART",
+        emptyCart: "Empty cart",
+        goToCart: "Go to cart",
+        backToMenu: "Back to menu",
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
+    },
+    es: {
+        backToWeed: "← Atrás",
+        chooseQuantity: "FORMATOS DISPONIBLES 👇",
+        cartTitle: "CARRITO",
+        emptyCart: "Carrito vacío",
+        goToCart: "Ir al carrito",
+        backToMenu: "Volver al menú",
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
+    },
+    de: {
+        backToWeed: "← Zurück",
+        chooseQuantity: "VERFÜGBARE GRÖSSEN 👇",
+        cartTitle: "WARENKORB",
+        emptyCart: "Warenkorb leer",
+        goToCart: "Zum Warenkorb",
+        backToMenu: "Zurück zum Menü",
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
+    }
+};
+
+let fallbackCart = [];
+
+function getLanguage() {
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
+}
+
+function translatePage() {
+    const lang = getLanguage();
+    const texts = translations[lang] || translations.it;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-translate]").forEach(function(el) {
+        const key = el.getAttribute("data-translate");
+        if (texts[key]) {
+            el.textContent = texts[key];
+        }
+    });
+}
+
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    if (!modal || !box || !src) return;
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+    const vid = box.querySelector("video");
+    if (vid && typeof vid.play === "function") {
+        vid.play().catch(function() {});
+    }
+}
+
+function closeMediaModal() {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    if (box) {
+        const vid = box.querySelector("video");
+        if (vid) {
+            try { vid.pause(); } catch (e) {}
+        }
+        box.innerHTML = "";
+    }
+    if (modal) modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+}
+
+function bindMediaClicks() {
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        if (vid.dataset.bound === "1") return;
+        vid.dataset.bound = "1";
+        vid.muted = true;
+        vid.defaultMuted = true;
+        if (typeof vid.play === "function") {
+            vid.play().catch(function() {});
+        }
+        vid.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+        vid.addEventListener("error", function() {
+            const card = vid.closest(".video-card");
+            const note = card ? card.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+
+    const modal = document.getElementById("mediaModal");
+    if (modal && modal.dataset.bound !== "1") {
+        modal.dataset.bound = "1";
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) closeMediaModal();
+        });
+    }
+
+    const closeBtn = document.getElementById("modalCloseBtn");
+    if (closeBtn && closeBtn.dataset.bound !== "1") {
+        closeBtn.dataset.bound = "1";
+        closeBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMediaModal();
+        });
+    }
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                fallbackCart = parsed.slice();
+                return parsed.slice();
+            }
+        }
+    } catch (e) {}
+    return fallbackCart.slice();
+}
+
+function writeCart(nextCart) {
+    fallbackCart = nextCart.slice();
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
+
+    box.innerHTML = "";
+    cart.forEach(function(item, index) {
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+
+        const txt = document.createElement("span");
+        txt.textContent = "• " + item;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = t.removeBtn;
+        btn.addEventListener("click", function() {
+            removeItem(index);
+        });
+
+        row.appendChild(txt);
+        row.appendChild(btn);
+        box.appendChild(row);
+    });
+}
+
+function removeItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    writeCart(cart);
+    showMiniCart();
+}
+
+function bindSizeButtons() {
+    document.querySelectorAll("#amarettoSizes button[data-item]").forEach(function(btn) {
+        if (btn.dataset.bound === "1") return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const item = btn.getAttribute("data-item");
+            if (item) addToCart(item);
+        });
+    });
+}
+
+function initAmarettoPage() {
+    translatePage();
+    bindSizeButtons();
+    showMiniCart();
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAmarettoPage);
+} else {
+    initAmarettoPage();
+}
+window.addEventListener("pageshow", initAmarettoPage);
+</script>
+</body>
+</html>
