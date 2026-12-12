@@ -83,7 +83,7 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
-.video-card {
+.media-slot, .video-card {
     background-color: #0d160f;
     border: 1px solid rgba(76, 175, 80, 0.35);
     border-radius: 14px;
@@ -94,7 +94,7 @@ body.modal-open .back-button {
     justify-content: space-between;
 }
 
-.product-video {
+.product-image, .product-video {
     width: 100% !important;
     aspect-ratio: 3 / 4 !important;
     height: auto !important;
@@ -316,6 +316,7 @@ body.modal-open .back-button {
     justify-content: center;
 }
 
+.media-modal-content img,
 .media-modal-content video {
     width: 100%;
     max-height: 85vh;
@@ -355,6 +356,26 @@ body.modal-open .back-button {
 <div class="container">
     <div class="product">
         <div class="media-grid" id="mediaGrid">
+            <div class="media-slot">
+                <img src="forby4.jpeg" alt="FORBI X GALIC 1" class="product-image" loading="eager">
+                <div class="media-error-note">File non trovato: forby4.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="forby5.jpeg" alt="FORBI X GALIC 2" class="product-image" loading="eager">
+                <div class="media-error-note">File non trovato: forby5.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="forby6.jpeg" alt="FORBI X GALIC 3" class="product-image" loading="eager">
+                <div class="media-error-note">File non trovato: forby6.jpeg</div>
+            </div>
+
+            <div class="media-slot">
+                <img src="forby7.jpeg" alt="FORBI X GALIC 4" class="product-image" loading="eager">
+                <div class="media-error-note">File non trovato: forby7.jpeg</div>
+            </div>
+
             <div class="video-card">
                 <video src="forby 1.mp4" data-video="forby 1.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
                 <div class="media-error-note">Video non trovato: forby 1.mp4</div>
@@ -478,6 +499,15 @@ function translatePage() {
     });
 }
 
+function openImageModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    if (!modal || !box || !src) return;
+    box.innerHTML = '<img src="' + src + '" alt="FORBI X GALIC">';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+}
+
 function openVideoModal(src) {
     const modal = document.getElementById("mediaModal");
     const box = document.getElementById("mediaModalContent");
@@ -506,6 +536,22 @@ function closeMediaModal() {
 }
 
 function bindMediaClicks() {
+    document.querySelectorAll(".product-image").forEach(function(img) {
+        if (img.dataset.bound === "1") return;
+        img.dataset.bound = "1";
+        img.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = (img.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openImageModal(rawSrc);
+        });
+        img.addEventListener("error", function() {
+            const slot = img.closest(".media-slot");
+            const note = slot ? slot.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+
     document.querySelectorAll(".product-video").forEach(function(vid) {
         if (vid.dataset.bound === "1") return;
         vid.dataset.bound = "1";
@@ -522,4 +568,127 @@ function bindMediaClicks() {
         });
         vid.addEventListener("error", function() {
             const card = vid.closest(".video-card");
-            const note = card ? card.querySelector(".media-error-
+            const note = card ? card.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
+
+    const modal = document.getElementById("mediaModal");
+    if (modal && modal.dataset.bound !== "1") {
+        modal.dataset.bound = "1";
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) closeMediaModal();
+        });
+    }
+
+    const closeBtn = document.getElementById("modalCloseBtn");
+    if (closeBtn && closeBtn.dataset.bound !== "1") {
+        closeBtn.dataset.bound = "1";
+        closeBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMediaModal();
+        });
+    }
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                fallbackCart = parsed.slice();
+                return parsed.slice();
+            }
+        }
+    } catch (e) {}
+    return fallbackCart.slice();
+}
+
+function writeCart(nextCart) {
+    fallbackCart = nextCart.slice();
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
+
+    box.innerHTML = "";
+    cart.forEach(function(item, index) {
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+
+        const txt = document.createElement("span");
+        txt.textContent = "• " + item;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = t.removeBtn;
+        btn.addEventListener("click", function() {
+            removeItem(index);
+        });
+
+        row.appendChild(txt);
+        row.appendChild(btn);
+        box.appendChild(row);
+    });
+}
+
+function removeItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    writeCart(cart);
+    showMiniCart();
+}
+
+function bindSizeButtons() {
+    document.querySelectorAll("#forbiSizes button[data-item]").forEach(function(btn) {
+        if (btn.dataset.bound === "1") return;
+        btn.dataset.bound = "1";
+        btn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const item = btn.getAttribute("data-item");
+            if (item) addToCart(item);
+        });
+    });
+}
+
+function initForbiPage() {
+    translatePage();
+    bindSizeButtons();
+    showMiniCart();
+    bindMediaClicks();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initForbiPage);
+} else {
+    initForbiPage();
+}
+window.addEventListener("pageshow", initForbiPage);
+</script>
+</body>
+</html>
