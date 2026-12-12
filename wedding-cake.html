@@ -94,50 +94,20 @@ body.modal-open .back-button {
     justify-content: space-between;
 }
 
-.video-trigger {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border-radius: 10px;
-    overflow: hidden;
-    background-color: #101912;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
 .product-video {
     width: 100% !important;
-    height: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
     display: block !important;
     opacity: 1 !important;
     visibility: visible !important;
+    border-radius: 10px;
     object-fit: cover;
     object-position: center;
-    pointer-events: none;
-}
-
-.play-badge {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.2);
-    pointer-events: none;
-}
-
-.play-circle {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(16, 28, 19, 0.88);
-    border: 1px solid rgba(76, 175, 80, 0.7);
-    color: #ffffff;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 3px;
+    background-color: #101912;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .media-error-note {
@@ -219,6 +189,7 @@ body.modal-open .back-button {
     justify-content: space-between;
     align-items: center;
     pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .sizes button::after {
@@ -289,6 +260,7 @@ body.modal-open .back-button {
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .cart-actions-integrated {
@@ -349,11 +321,45 @@ body.modal-open .back-button {
     max-height: 85vh;
     border-radius: 14px;
     object-fit: contain;
-    background: #000000;
+    background: transparent;
 }
 
 .media-modal-close {
     position: fixed;
     top: max(16px, env(safe-area-inset-top));
     right: 16px;
-    z-index: 214748
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: #141414;
+    color: #fff !important;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<div class="back-button">
+    <a href="weed.html" id="back" data-translate="backToWeed">
+        ← Indietro
+    </a>
+</div>
+
+<div class="container">
+    <div class="product">
+        <div class="media-grid" id="mediaGrid">
+            <div class="video-card">
+                <video src="WhatsApp Video 2026-12-11 at 12.28.53.mp4" data-video="WhatsApp Video 2026-12-11 at 12.28.53.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
+                <div class="media-error-note">Video non trovato: WhatsApp Video 2026-12-11 at 12.28.53.mp4</div>
+                <div class="video-label">VIDEO 1</div>
+            </div>
+
+            <div class="video-card">
+                <video src="WhatsApp Video 2026-12-11 at 12.28.54.mp4" data-video="WhatsApp Video 2026-
