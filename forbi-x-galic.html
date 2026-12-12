@@ -83,7 +83,7 @@ body.modal-open .back-button {
     z-index: 2;
 }
 
-.media-slot, .video-card {
+.video-card {
     background-color: #0d160f;
     border: 1px solid rgba(76, 175, 80, 0.35);
     border-radius: 14px;
@@ -94,7 +94,7 @@ body.modal-open .back-button {
     justify-content: space-between;
 }
 
-.product-image, .product-video {
+.product-video {
     width: 100% !important;
     aspect-ratio: 3 / 4 !important;
     height: auto !important;
@@ -189,6 +189,7 @@ body.modal-open .back-button {
     justify-content: space-between;
     align-items: center;
     pointer-events: auto;
+    touch-action: manipulation;
 }
 
 .sizes button::after {
@@ -259,6 +260,7 @@ body.modal-open .back-button {
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .cart-actions-integrated {
@@ -314,7 +316,6 @@ body.modal-open .back-button {
     justify-content: center;
 }
 
-.media-modal-content img,
 .media-modal-content video {
     width: 100%;
     max-height: 85vh;
@@ -354,40 +355,20 @@ body.modal-open .back-button {
 <div class="container">
     <div class="product">
         <div class="media-grid" id="mediaGrid">
-            <div class="media-slot">
-                <img src="forby4.jpeg" alt="FORBI X GALIC 1" class="product-image" loading="eager">
-                <div class="media-error-note">File non trovato: forby4.jpeg</div>
-            </div>
-
-            <div class="media-slot">
-                <img src="forby5.jpeg" alt="FORBI X GALIC 2" class="product-image" loading="eager">
-                <div class="media-error-note">File non trovato: forby5.jpeg</div>
-            </div>
-
-            <div class="media-slot">
-                <img src="forby6.jpeg" alt="FORBI X GALIC 3" class="product-image" loading="eager">
-                <div class="media-error-note">File non trovato: forby6.jpeg</div>
-            </div>
-
-            <div class="media-slot">
-                <img src="forby7.jpeg" alt="FORBI X GALIC 4" class="product-image" loading="eager">
-                <div class="media-error-note">File non trovato: forby7.jpeg</div>
-            </div>
-
             <div class="video-card">
-                <video src="forby 1.mp4#t=0.1" data-video="forby 1.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <video src="forby 1.mp4" data-video="forby 1.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
                 <div class="media-error-note">Video non trovato: forby 1.mp4</div>
                 <div class="video-label">VIDEO 1</div>
             </div>
 
             <div class="video-card">
-                <video src="forby2.mp4#t=0.1" data-video="forby2.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <video src="forby2.mp4" data-video="forby2.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
                 <div class="media-error-note">Video non trovato: forby2.mp4</div>
                 <div class="video-label">VIDEO 2</div>
             </div>
 
             <div class="video-card">
-                <video src="forby3.mp4#t=0.1" data-video="forby3.mp4" class="product-video" playsinline muted loop preload="metadata"></video>
+                <video src="forby3.mp4" data-video="forby3.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
                 <div class="media-error-note">Video non trovato: forby3.mp4</div>
                 <div class="video-label">VIDEO 3</div>
             </div>
@@ -397,11 +378,11 @@ body.modal-open .back-button {
             <div class="quantity-title" id="choose" data-translate="chooseQuantity">
                 FORMATI DISPONIBILI 👇
             </div>
-            <div class="sizes">
-                <button type="button" onclick="addToCart('FORBI X GALIC - 10g')">10g</button>
-                <button type="button" onclick="addToCart('FORBI X GALIC - 20g')">20g</button>
-                <button type="button" onclick="addToCart('FORBI X GALIC - 50g')">50g</button>
-                <button type="button" onclick="addToCart('FORBI X GALIC - 100g')">100g</button>
+            <div class="sizes" id="forbiSizes">
+                <button type="button" data-item="FORBI X GALIC - 10g">10g</button>
+                <button type="button" data-item="FORBI X GALIC - 20g">20g</button>
+                <button type="button" data-item="FORBI X GALIC - 50g">50g</button>
+                <button type="button" data-item="FORBI X GALIC - 100g">100g</button>
             </div>
         </div>
     </div>
@@ -425,8 +406,8 @@ body.modal-open .back-button {
     </div>
 </div>
 
-<div class="media-modal" id="mediaModal" onclick="closeMediaModal(event)">
-    <button type="button" class="media-modal-close" onclick="closeMediaModal(event, true)">✕</button>
+<div class="media-modal" id="mediaModal">
+    <button type="button" id="modalCloseBtn" class="media-modal-close">✕</button>
     <div class="media-modal-content" id="mediaModalContent"></div>
 </div>
 
@@ -474,6 +455,8 @@ const translations = {
     }
 };
 
+let fallbackCart = [];
+
 function getLanguage() {
     try {
         return localStorage.getItem("language") || "it";
@@ -495,132 +478,48 @@ function translatePage() {
     });
 }
 
-function openImageModal(src) {
-    const modal = document.getElementById("mediaModal");
-    const box = document.getElementById("mediaModalContent");
-    box.innerHTML = '<img src="' + src + '" alt="">';
-    document.body.classList.add("modal-open");
-    modal.classList.add("open");
-}
-
 function openVideoModal(src) {
     const modal = document.getElementById("mediaModal");
     const box = document.getElementById("mediaModalContent");
+    if (!modal || !box || !src) return;
     box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
     document.body.classList.add("modal-open");
     modal.classList.add("open");
-}
-
-function closeMediaModal(event, force) {
-    if (force || event.target.id === "mediaModal") {
-        const modal = document.getElementById("mediaModal");
-        const box = document.getElementById("mediaModalContent");
-        const vid = box.querySelector("video");
-        if (vid) vid.pause();
-        box.innerHTML = "";
-        modal.classList.remove("open");
-        document.body.classList.remove("modal-open");
+    const vid = box.querySelector("video");
+    if (vid && typeof vid.play === "function") {
+        vid.play().catch(function() {});
     }
 }
 
-function bindMediaClicks() {
-    document.querySelectorAll(".product-image").forEach(function(img) {
-        img.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            const rawSrc = img.getAttribute("src");
-            if (rawSrc) openImageModal(rawSrc);
-        });
-        img.addEventListener("error", function() {
-            const slot = img.closest(".media-slot");
-            const note = slot ? slot.querySelector(".media-error-note") : null;
-            if (note) note.style.display = "block";
-        }, { once: true });
-    });
+function closeMediaModal() {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    if (box) {
+        const vid = box.querySelector("video");
+        if (vid) {
+            try { vid.pause(); } catch (e) {}
+        }
+        box.innerHTML = "";
+    }
+    if (modal) modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+}
 
+function bindMediaClicks() {
     document.querySelectorAll(".product-video").forEach(function(vid) {
+        if (vid.dataset.bound === "1") return;
+        vid.dataset.bound = "1";
+        vid.muted = true;
+        vid.defaultMuted = true;
+        if (typeof vid.play === "function") {
+            vid.play().catch(function() {});
+        }
         vid.addEventListener("click", function(e) {
             e.preventDefault();
             e.stopPropagation();
             const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
             if (rawSrc) openVideoModal(rawSrc);
         });
-        vid.addEventListener("loadeddata", function() {
-            if (vid.currentTime < 0.1) {
-                try { vid.currentTime = 0.1; } catch (e) {}
-            }
-        }, { once: true });
         vid.addEventListener("error", function() {
             const card = vid.closest(".video-card");
-            const note = card ? card.querySelector(".media-error-note") : null;
-            if (note) note.style.display = "block";
-        }, { once: true });
-    });
-}
-
-function readCart() {
-    try {
-        const raw = localStorage.getItem("cart");
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-        return [];
-    }
-}
-
-function writeCart(nextCart) {
-    try {
-        localStorage.setItem("cart", JSON.stringify(nextCart));
-    } catch (e) {}
-}
-
-function addToCart(product) {
-    const cart = readCart();
-    cart.push(product);
-    writeCart(cart);
-    showMiniCart();
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-    alert("✅ " + product + " " + t.addedToCart);
-}
-
-function showMiniCart() {
-    const cart = readCart();
-    const box = document.getElementById("mini-cart");
-    if (!box) return;
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-
-    if (cart.length === 0) {
-        box.innerHTML = "<span>" + t.emptyCart + "</span>";
-        return;
-    }
-    let html = "";
-    cart.forEach(function(item, index) {
-        html += '<div class="cart-item-row"><span>• ' + item + '</span><button type="button" onclick="removeItem(' + index + ')">' + t.removeBtn + '</button></div>';
-    });
-    box.innerHTML = html;
-}
-
-function removeItem(index) {
-    const cart = readCart();
-    cart.splice(index, 1);
-    writeCart(cart);
-    showMiniCart();
-}
-
-function initForbiPage() {
-    translatePage();
-    showMiniCart();
-    bindMediaClicks();
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initForbiPage);
-} else {
-    initForbiPage();
-}
-window.addEventListener("pageshow", initForbiPage);
-</script>
-</body>
-</html>
+            const note = card ? card.querySelector(".media-error-
