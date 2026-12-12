@@ -367,10 +367,10 @@ body.modal-open .back-button {
                 QUANTITÀ DISPONIBILI 👇
             </div>
             <div class="sizes" id="simSizes">
-                <button type="button" data-item="SIM DATI LYCA +39 - 1">1</button>
-                <button type="button" data-item="SIM DATI LYCA +39 - 2">2</button>
-                <button type="button" data-item="SIM DATI LYCA +39 - 5">5</button>
-                <button type="button" data-item="SIM DATI LYCA +39 - 10">10</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 1" onclick="addToCart('SIM DATI LYCA +39 - 1')">1</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 2" onclick="addToCart('SIM DATI LYCA +39 - 2')">2</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 5" onclick="addToCart('SIM DATI LYCA +39 - 5')">5</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 10" onclick="addToCart('SIM DATI LYCA +39 - 10')">10</button>
             </div>
         </div>
     </div>
@@ -514,61 +514,3 @@ function bindMediaClicks() {
     const modal = document.getElementById("mediaModal");
     if (modal && modal.dataset.bound !== "1") {
         modal.dataset.bound = "1";
-        modal.addEventListener("click", function(e) {
-            if (e.target === modal) closeMediaModal();
-        });
-    }
-
-    const closeBtn = document.getElementById("modalCloseBtn");
-    if (closeBtn && closeBtn.dataset.bound !== "1") {
-        closeBtn.dataset.bound = "1";
-        closeBtn.addEventListener("click", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            closeMediaModal();
-        });
-    }
-}
-
-function readCart() {
-    try {
-        const raw = localStorage.getItem("cart");
-        if (raw !== null) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-                fallbackCart = parsed.slice();
-                return parsed.slice();
-            }
-        }
-    } catch (e) {}
-    return fallbackCart.slice();
-}
-
-function writeCart(nextCart) {
-    fallbackCart = nextCart.slice();
-    try {
-        localStorage.setItem("cart", JSON.stringify(nextCart));
-    } catch (e) {}
-}
-
-function addToCart(product) {
-    const cart = readCart();
-    cart.push(product);
-    writeCart(cart);
-    showMiniCart();
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-    alert("✅ " + product + " " + t.addedToCart);
-}
-
-function showMiniCart() {
-    const cart = readCart();
-    const box = document.getElementById("mini-cart");
-    if (!box) return;
-    const lang = getLanguage();
-    const t = translations[lang] || translations.it;
-
-    if (cart.length === 0) {
-        box.innerHTML = "<span>" + t.emptyCart + "</span>";
-        return;
-    }
