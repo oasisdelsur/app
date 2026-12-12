@@ -1,532 +1,574 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SIM - Oasis del Sur</title>
 
-<link
-    rel="stylesheet"
-    href="style.css"
->
-
 <style>
-
-/* ==========================
-   SIM — SELEZIONE
-========================== */
-
-.sim-list {
-
-    width: 100%;
-
-    max-width: 700px;
-
-    margin: 45px auto;
-
-}
-
-
-/* ==========================
-   CARD SIM
-========================== */
-
-.sim-card {
-
-    width: 100%;
-
-    min-height: 140px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 25px;
-
+*, *::before, *::after {
     box-sizing: border-box;
-
-    border-radius: 30px;
-
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(0,255,120,.10),
-            transparent 55%
-        ),
-        rgba(10,10,10,.72);
-
-    backdrop-filter: blur(18px);
-
-    border:
-        1px solid
-        rgba(0,255,120,.18);
-
-    box-shadow:
-        0 0 50px
-        rgba(0,255,120,.08),
-
-        0 20px 60px
-        rgba(0,0,0,.8);
-
-    transition:
-        .3s ease;
-
-    cursor: pointer;
 }
 
-
-.sim-card:hover {
-
-    transform:
-        translateY(-5px);
-
-    border-color:
-        rgba(0,255,120,.40);
-
-    box-shadow:
-        0 0 30px
-        rgba(0,255,120,.12),
-
-        0 20px 60px
-        rgba(0,0,0,.8);
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    background-color: #060b07 !important;
+    color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
-
-.sim-name {
-
-    color: white;
-
-    font-size: 24px;
-
-    font-weight: 900;
-
-    letter-spacing: 2px;
-
-    text-align: center;
-
-    text-shadow:
-        0 0 15px
-        rgba(0,255,120,.12);
+body.modal-open .back-button {
+    display: none !important;
 }
 
-
-.sim-icon {
-
-    font-size: 30px;
-
-    margin-right: 12px;
-
-    vertical-align: middle;
+.back-button {
+    display: block !important;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: max(10px, env(safe-area-inset-top)) 10px 6px 10px;
+    position: relative;
+    z-index: 3;
 }
 
-
-/* ==========================
-   COMING SOON
-========================== */
-
-.sim-coming {
-
-    min-height: 430px;
-
-    display: flex;
-
+.back-button a {
+    display: inline-flex;
     align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background-color: #101c13;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+}
 
-    justify-content: center;
-
-    margin: 45px auto;
-
+.container {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 8px calc(24px + env(safe-area-inset-bottom)) 8px;
     position: relative;
-
-    overflow: hidden;
-
-    border-radius: 30px;
-
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(0,255,120,.10),
-            transparent 55%
-        ),
-        rgba(10,10,10,.72);
-
-    backdrop-filter: blur(18px);
-
-    border:
-        1px solid
-        rgba(0,255,120,.18);
-
-    box-shadow:
-        0 0 50px
-        rgba(0,255,120,.08),
-
-        0 20px 60px
-        rgba(0,0,0,.8);
-}
-
-
-/* ==========================
-   BAGLIORE
-========================== */
-
-.sim-coming::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 280px;
-
-    height: 280px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(0,255,120,.08);
-
-    filter:
-        blur(70px);
-
-    animation:
-        simGlow 4s ease-in-out infinite;
-}
-
-
-@keyframes simGlow {
-
-    0%, 100% {
-
-        transform:
-            scale(.85);
-
-        opacity: .5;
-
-    }
-
-    50% {
-
-        transform:
-            scale(1.15);
-
-        opacity: 1;
-
-    }
-
-}
-
-
-/* ==========================
-   CONTENUTO COMING SOON
-========================== */
-
-.sim-content {
-
-    position: relative;
-
     z-index: 2;
-
-    text-align: center;
 }
 
-
-.sim-title {
-
-    color: white;
-
-    font-size: 52px;
-
-    font-weight: 900;
-
-    letter-spacing: 8px;
-
-    margin: 0;
-
-    text-shadow:
-        0 0 20px
-        rgba(0,255,120,.18);
+.product {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 100%;
 }
 
-
-.sim-status {
-
-    margin-top: 18px;
-
-    color:
-        rgba(0,255,120,.75);
-
-    font-size: 13px;
-
-    font-weight: bold;
-
-    letter-spacing: 4px;
+.media-grid {
+    display: grid !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px;
+    width: 100%;
+    margin: 8px auto 12px auto;
+    position: relative;
+    z-index: 2;
 }
 
-
-.sim-line {
-
-    width: 90px;
-
-    height: 2px;
-
-    margin: 25px auto;
-
-    background:
-        rgba(0,255,120,.5);
-
-    box-shadow:
-        0 0 15px
-        rgba(0,255,120,.5);
+.video-card {
+    background-color: #0d160f;
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    border-radius: 14px;
+    padding: 6px;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-
-.sim-message {
-
-    color:
-        rgba(255,255,255,.55);
-
-    font-size: 15px;
-
-    letter-spacing: 1px;
+.product-video {
+    width: 100% !important;
+    aspect-ratio: 4 / 3 !important;
+    height: auto !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center;
+    background-color: #101912;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
 }
 
-
-/* ==========================
-   NASCONDI / MOSTRA
-========================== */
-
-.hidden {
-
+.media-error-note {
     display: none;
+    margin-top: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: #2b1111;
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: #fca5a5;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    word-break: break-all;
 }
 
-
-/* ==========================
-   MOBILE
-========================== */
-
-@media (max-width: 500px) {
-
-    .sim-list {
-
-        margin: 30px auto;
-
-    }
-
-
-    .sim-card {
-
-        min-height: 120px;
-
-        padding: 20px;
-
-        border-radius: 25px;
-
-    }
-
-
-    .sim-name {
-
-        font-size: 19px;
-
-        letter-spacing: 1px;
-
-    }
-
-
-    .sim-icon {
-
-        font-size: 26px;
-
-    }
-
-
-    .sim-coming {
-
-        min-height: 380px;
-
-        margin: 30px auto;
-
-    }
-
-
-    .sim-title {
-
-        font-size: 40px;
-
-        letter-spacing: 6px;
-
-    }
-
-
-    .sim-status {
-
-        font-size: 11px;
-
-    }
-
+.video-label {
+    margin-top: 6px;
+    padding: 8px 6px;
+    border-radius: 9px;
+    background-color: #172b1b;
+    border: 1px solid rgba(76, 175, 80, 0.35);
+    color: #ffffff !important;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
 }
 
+.quantity-section {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-align: center;
+    margin: 12px auto 16px auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.quantity-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.sizes {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px;
+    width: 100%;
+}
+
+.sizes button {
+    width: 100%;
+    min-width: 0;
+    background-color: #0f1e12;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+    border-radius: 12px;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 11px 12px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.sizes button::after {
+    content: "＋";
+    font-size: 18px;
+    color: #4CAF50;
+}
+
+.sizes button:hover, .sizes button:active {
+    background-color: #1b5e20;
+    border-color: #66bb6a;
+}
+
+.cart-card {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    width: 100%;
+    background-color: #0a140c;
+    border: 1px solid rgba(50, 205, 50, 0.35);
+    border-radius: 22px;
+    padding: 18px;
+    margin: 16px auto 24px auto;
+}
+
+.cart-title-custom {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #4CAF50 !important;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+#mini-cart {
+    font-size: 13px;
+    color: #e0e0e0 !important;
+    margin-bottom: 14px;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background-color: #132116;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cart-item-row button {
+    flex-shrink: 0;
+    background-color: #361313;
+    color: #ff6b6b !important;
+    border: 1px solid rgba(255, 107, 107, 0.35);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.cart-actions-integrated {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-action-int {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #132116;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 8px;
+    color: #fff !important;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.btn-action-int.primary {
+    background-color: #1e7e34;
+    border: 1px solid rgba(76, 175, 80, 0.55);
+}
+
+.media-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background-color: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.media-modal.open {
+    display: flex !important;
+}
+
+.media-modal-content {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-modal-content video {
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 14px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.media-modal-close {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 2147483647;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: #141414;
+    color: #fff !important;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 </style>
-
 </head>
-
-
 <body>
 
-
-<div class="container">
-
-
-    <!-- ==========================
-         INDIETRO
-    ========================== -->
-
-    <div class="back-button">
-
-        <a
-            href="shop.html"
-            id="back"
-        >
-            ← Indietro
-        </a>
-
-    </div>
-
-
-    <!-- ==========================
-         SCHERMATA SELEZIONE
-    ========================== -->
-
-    <div
-        id="simSelection"
-        class="sim-list"
-    >
-
-        <div
-            class="sim-card"
-            onclick="showComingSoon()"
-        >
-
-            <span class="sim-icon">
-                📱
-            </span>
-
-            <span
-                class="sim-name"
-                id="simDati"
-            >
-                SIM DATI LYCA +39
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <!-- ==========================
-         SCHERMATA COMING SOON
-    ========================== -->
-
-    <div
-        id="comingSoon"
-        class="sim-coming hidden"
-    >
-
-        <div class="sim-content">
-
-
-            <h1 class="sim-title">
-                SIM DATI
-            </h1>
-
-
-            <div class="sim-status">
-                COMING SOON
-            </div>
-
-
-            <div class="sim-line"></div>
-
-
-            <div class="sim-message">
-                La selezione sta arrivando.
-            </div>
-
-
-        </div>
-
-    </div>
-
-
+<div class="back-button">
+    <a href="shop.html" id="back" data-translate="backToMenu">
+        ← Indietro
+    </a>
 </div>
 
+<div class="container">
+    <div class="product">
+        <div class="media-grid" id="mediaGrid">
+            <div class="video-card">
+                <video src="sim.mp4" data-video="sim.mp4" class="product-video" autoplay playsinline muted loop preload="auto"></video>
+                <div class="media-error-note">Video non trovato: sim.mp4</div>
+                <div class="video-label">SIM DATI LYCA +39 - VIDEO 1</div>
+            </div>
+        </div>
 
-<!-- ==========================
-     LINGUA
-========================== -->
+        <div class="quantity-section">
+            <div class="quantity-title" id="choose" data-translate="chooseQuantity">
+                QUANTITÀ DISPONIBILI 👇
+            </div>
+            <div class="sizes" id="simSizes">
+                <button type="button" data-item="SIM DATI LYCA +39 - 1">1</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 2">2</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 5">5</button>
+                <button type="button" data-item="SIM DATI LYCA +39 - 10">10</button>
+            </div>
+        </div>
+    </div>
 
-<script src="language.js"></script>
+    <div class="cart-card" id="cart-section">
+        <div class="cart-title-custom">
+            <span data-translate="cartTitle">CARRELLO</span> <span>🛒</span>
+        </div>
+        <div id="mini-cart">
+            <span data-translate="emptyCart">Carrello vuoto</span>
+        </div>
 
+        <div class="cart-actions-integrated">
+            <a href="shop.html#cart-section" class="btn-action-int primary" id="goCart">
+                <span>🛒</span> <span data-translate="goToCart">Vai al carrello</span>
+            </a>
+            <a href="shop.html" class="btn-action-int" id="goMenu">
+                <span>🏠</span> <span data-translate="backToMenu">Torna al menu</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="media-modal" id="mediaModal">
+    <button type="button" id="modalCloseBtn" class="media-modal-close">✕</button>
+    <div class="media-modal-content" id="mediaModalContent"></div>
+</div>
 
 <script>
+const translations = {
+    it: {
+        backToMenu: "← Indietro",
+        chooseQuantity: "QUANTITÀ DISPONIBILI 👇",
+        cartTitle: "CARRELLO",
+        emptyCart: "Carrello vuoto",
+        goToCart: "Vai al carrello",
+        addedToCart: "aggiunto al carrello",
+        removeBtn: "❌ Rimuovi"
+    },
+    en: {
+        backToMenu: "← Back",
+        chooseQuantity: "AVAILABLE QUANTITIES 👇",
+        cartTitle: "CART",
+        emptyCart: "Empty cart",
+        goToCart: "Go to cart",
+        addedToCart: "added to cart",
+        removeBtn: "❌ Remove"
+    },
+    es: {
+        backToMenu: "← Atrás",
+        chooseQuantity: "CANTIDADES DISPONIBLES 👇",
+        cartTitle: "CARRITO",
+        emptyCart: "Carrito vacío",
+        goToCart: "Ir al carrito",
+        addedToCart: "añadido al carrito",
+        removeBtn: "❌ Quitar"
+    },
+    de: {
+        backToMenu: "← Zurück",
+        chooseQuantity: "VERFÜGBARE MENGEN 👇",
+        cartTitle: "WARENKORB",
+        emptyCart: "Warenkorb leer",
+        goToCart: "Zum Warenkorb",
+        addedToCart: "zum Warenkorb hinzugefügt",
+        removeBtn: "❌ Entfernen"
+    }
+};
 
-function showComingSoon() {
+let fallbackCart = [];
 
-    document
-        .getElementById("simSelection")
-        .classList.add("hidden");
-
-    document
-        .getElementById("comingSoon")
-        .classList.remove("hidden");
-
+function getLanguage() {
+    try {
+        return localStorage.getItem("language") || "it";
+    } catch (e) {
+        return "it";
+    }
 }
 
+function translatePage() {
+    const lang = getLanguage();
+    const texts = translations[lang] || translations.it;
+    document.documentElement.lang = lang;
 
-window.addEventListener(
-    "load",
-    function() {
-
-        const lang =
-            localStorage.getItem(
-                "language"
-            ) || "it";
-
-
-        if (
-            typeof translations !== "undefined" &&
-            translations[lang]
-        ) {
-
-            const t =
-                translations[lang];
-
-
-            document.documentElement.lang =
-                lang;
-
-
-            if (document.getElementById("back")) {
-                document.getElementById("back").innerHTML = t.back;
-            }
-
+    document.querySelectorAll("[data-translate]").forEach(function(el) {
+        const key = el.getAttribute("data-translate");
+        if (texts[key]) {
+            el.textContent = texts[key];
         }
+    });
+}
 
+function openVideoModal(src) {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    if (!modal || !box || !src) return;
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    document.body.classList.add("modal-open");
+    modal.classList.add("open");
+    const vid = box.querySelector("video");
+    if (vid && typeof vid.play === "function") {
+        vid.play().catch(function() {});
     }
-);
+}
 
-</script>
+function closeMediaModal() {
+    const modal = document.getElementById("mediaModal");
+    const box = document.getElementById("mediaModalContent");
+    if (box) {
+        const vid = box.querySelector("video");
+        if (vid) {
+            try { vid.pause(); } catch (e) {}
+        }
+        box.innerHTML = "";
+    }
+    if (modal) modal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+}
 
+function bindMediaClicks() {
+    document.querySelectorAll(".product-video").forEach(function(vid) {
+        if (vid.dataset.bound === "1") return;
+        vid.dataset.bound = "1";
+        vid.muted = true;
+        vid.defaultMuted = true;
+        if (typeof vid.play === "function") {
+            vid.play().catch(function() {});
+        }
+        vid.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSrc = vid.getAttribute("data-video") || (vid.getAttribute("src") || "").split("#")[0];
+            if (rawSrc) openVideoModal(rawSrc);
+        });
+        vid.addEventListener("error", function() {
+            const card = vid.closest(".video-card");
+            const note = card ? card.querySelector(".media-error-note") : null;
+            if (note) note.style.display = "block";
+        }, { once: true });
+    });
 
-</body>
+    const modal = document.getElementById("mediaModal");
+    if (modal && modal.dataset.bound !== "1") {
+        modal.dataset.bound = "1";
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) closeMediaModal();
+        });
+    }
 
-</html>
+    const closeBtn = document.getElementById("modalCloseBtn");
+    if (closeBtn && closeBtn.dataset.bound !== "1") {
+        closeBtn.dataset.bound = "1";
+        closeBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMediaModal();
+        });
+    }
+}
+
+function readCart() {
+    try {
+        const raw = localStorage.getItem("cart");
+        if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                fallbackCart = parsed.slice();
+                return parsed.slice();
+            }
+        }
+    } catch (e) {}
+    return fallbackCart.slice();
+}
+
+function writeCart(nextCart) {
+    fallbackCart = nextCart.slice();
+    try {
+        localStorage.setItem("cart", JSON.stringify(nextCart));
+    } catch (e) {}
+}
+
+function addToCart(product) {
+    const cart = readCart();
+    cart.push(product);
+    writeCart(cart);
+    showMiniCart();
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+    alert("✅ " + product + " " + t.addedToCart);
+}
+
+function showMiniCart() {
+    const cart = readCart();
+    const box = document.getElementById("mini-cart");
+    if (!box) return;
+    const lang = getLanguage();
+    const t = translations[lang] || translations.it;
+
+    if (cart.length === 0) {
+        box.innerHTML = "<span>" + t.emptyCart + "</span>";
+        return;
+    }
