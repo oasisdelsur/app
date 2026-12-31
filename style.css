@@ -1,350 +1,193 @@
-* {
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oasis del Sur</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at 20% 0%, rgba(255, 214, 102, 0.24), transparent 42%),
-        radial-gradient(circle at 80% 15%, rgba(229, 9, 20, 0.22), transparent 45%),
-        linear-gradient(180deg, #3b0710 0%, #1d0409 55%, #090607 100%);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    color: white;
-    position: relative;
-    overflow-x: hidden;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-.container {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 66px 15px 0;
-}
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background: #050505;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-/* TITOLO */
-.section-title {
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-    margin: 15px 0 20px;
-}
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
 
-/* CATEGORIE */
-.category-link {
-    text-decoration: none;
-    color: white;
-    display: block;
-}
+        .welcome {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+        }
 
-.category {
-    width: calc(50% - 8px);
-    float: left;
-    margin-right: 8px;
-    margin-bottom: 15px;
-    min-height: 220px;
-    padding: 18px;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: rgba(20, 20, 20, .75);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(0, 255, 120, .15);
-    box-shadow: 0 0 20px rgba(0, 255, 120, .08), 0 10px 30px rgba(0, 0, 0, .7);
-    transition: .3s;
-}
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-.category:hover {
-    transform: translateY(-3px);
-}
+        /* LOGO OTTIMIZZATO PER TELEGRAM E WEB */
+        .logo-container {
+            width: 100%;
+            max-width: 240px;
+            height: 140px;
+            margin-bottom: 24px;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
 
-.category-name {
-    font-size: 20px;
-    font-weight: bold;
-}
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Mostra l'immagine intera senza tagliarla */
+            display: block;
+        }
 
-.category-image {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 15px;
-    margin-bottom: 12px;
-}
+        /* GRIGLIA LINGUE COMODA E TOCCABILE */
+        .languages {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
 
-.sticker-image {
-    width: 100% !important;
-    height: 140px !important;
-    object-fit: cover !important;
-    border-radius: 15px !important;
-    margin-bottom: 12px;
-    display: block;
-}
+        .language {
+            background: #121212;
+            color: #b0b0b0;
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
 
-/* GALLERIA PRODOTTI */
-.product {
-    width: 100%;
-    max-width: 700px;
-    margin: 25px auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
+        .language:active {
+            transform: scale(0.96);
+        }
 
-.product-image {
-    width: 45%;
-    max-width: 300px;
-    max-height: 350px;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-    border-radius: 15px;
-    background: #111;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, .6);
-}
+        .language.selected {
+            border-color: #00e676;
+            background: rgba(0, 230, 118, 0.08);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.15);
+        }
 
-/* CARRELLO */
-.cart {
-    clear: both;
-    margin: 25px 15px;
-    padding: 20px;
-    border-radius: 22px;
-    background: rgba(20, 20, 20, .75);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(0, 255, 120, .15);
-    box-shadow: 0 0 20px rgba(0, 255, 120, .06);
-}
+        /* TITOLO PULITO */
+        h1 {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 32px;
+            color: #f5f5f5;
+        }
 
-.cart-title {
-    font-size: 22px;
-    font-weight: bold;
-}
+        /* PULSANTE PRINCIPALE */
+        .enter {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #00e676;
+            color: #000000;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(0, 230, 118, 0.3);
+            transition: all 0.2s ease;
+        }
 
-#cart {
-    margin-top: 15px;
-    font-size: 16px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
+        .enter:active {
+            transform: scale(0.98);
+            background: #00c853;
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome">
+        <!-- LOGO -->
+        <div class="logo-container">
+            <img src="IMG_9609.png" class="logo" alt="Oasis del Sur">
+        </div>
+        
+        <!-- LINGUE -->
+        <div class="languages">
+            <button type="button" class="language" data-lang="it" onclick="selectLanguage('it')">🇮🇹 Italiano</button>
+            <button type="button" class="language" data-lang="en" onclick="selectLanguage('en')">🇬🇧 English</button>
+            <button type="button" class="language" data-lang="es" onclick="selectLanguage('es')">🇪🇸 Español</button>
+            <button type="button" class="language" data-lang="de" onclick="selectLanguage('de')">🇩🇪 Deutsch</button>
+        </div>
+        
+        <!-- TESTO DI BENVENUTO -->
+        <h1 id="welcomeText">Benvenuto in Oasis del Sur</h1>
+        
+        <!-- ENTRA -->
+        <a href="shop.html" class="enter" id="enterButton">ENTRA X VEDERE </a>
+    </div>
 
-.checkout {
-    width: 100%;
-    margin-top: 15px;
-    padding: 15px;
-    background: #e50914;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    font-size: 17px;
-    font-weight: bold;
-}
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+        }
 
-/* PULSANTE FRECCIA + SCRITTA (FIX DEFINITIVO) */
-.back-button,
-.back-link {
-    position: fixed !important;
-    top: 12px !important;
-    left: 12px !important;
-    z-index: 99999 !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-}
+        const translations = {
+            it: { welcome: "Benvenuto in Oasis del Sur", enter: "ENTRA" },
+            en: { welcome: "Welcome to Oasis del Sur", enter: "ENTER" },
+            es: { welcome: "Bienvenido al Oasis del Sur", enter: "ENTRAR" },
+            de: { welcome: "Willkommen bei Oasis del Sur", enter: "EINTRETEN" }
+        };
 
-.back-button a,
-.back-link a {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 10px !important;
-    width: auto !important;
-    min-width: max-content !important;
-    height: 40px !important;
-    padding: 0 16px 0 5px !important;
-    border-radius: 999px !important;
-    background: rgba(15, 15, 15, 0.92) !important;
-    backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(0, 255, 120, 0.35) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65) !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.5px !important;
-    white-space: nowrap !important;
-}
+        function selectLanguage(language) {
+            localStorage.setItem("language", language);
+            document.documentElement.lang = language;
+            document.getElementById("welcomeText").textContent = translations[language].welcome;
+            document.getElementById("enterButton").textContent = translations[language].enter;
+            
+            document.querySelectorAll(".language").forEach(btn => {
+                btn.classList.toggle("selected", btn.dataset.lang === language);
+            });
+        }
 
-.back-button a::before,
-.back-link a::before {
-    content: none !important;
-}
-
-.back-circle {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
-    border-radius: 50% !important;
-    background: rgba(0, 255, 120, 0.16) !important;
-    border: 1px solid rgba(0, 255, 120, 0.35) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 16px !important;
-    font-weight: bold !important;
-    color: #ffffff !important;
-    line-height: 1 !important;
-}
-
-.back-label {
-    display: inline-block !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    color: #ffffff !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-}
-
-/* SFONDO NATALIZIO IN SECONDO PIANO */
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-}
-
-body::before {
-    background:
-        radial-gradient(circle at 12% 12%, rgba(255, 214, 102, 0.22), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(229, 9, 20, 0.22), transparent 36%);
-    filter: blur(40px);
-}
-
-body::after {
-    background-image:
-        radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.45), transparent),
-        radial-gradient(2.5px 2.5px at 34% 46%, rgba(255, 245, 210, 0.35), transparent),
-        radial-gradient(2px 2px at 66% 26%, rgba(255, 255, 255, 0.4), transparent),
-        radial-gradient(2.5px 2.5px at 84% 68%, rgba(255, 245, 210, 0.35), transparent);
-}
-
-/* TELEFONI */
-@media (max-width: 500px) {
-    body:has(.container > .category-link) .container {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 10px;
-        row-gap: 9px;
-        padding: 62px 10px 0;
-        align-content: start;
-    }
-    body:has(.container > .category-link) .category-link {
-        min-width: 0;
-        display: block;
-    }
-    body:has(.container > .category-link) .category {
-        float: none;
-        width: 100%;
-        min-height: 0;
-        height: 105px;
-        margin: 0;
-        padding: 6px;
-        border-radius: 13px;
-        justify-content: center;
-        overflow: hidden;
-    }
-    body:has(.container > .category-link) .category-image {
-        width: 100%;
-        height: 68px;
-        min-height: 0;
-        margin: 0 0 4px;
-        border-radius: 8px;
-        object-fit: cover;
-    }
-    body:has(.container > .category-link) .category-name {
-        font-size: 12px;
-        line-height: 14px;
-        text-align: center;
-    }
-    body:has(.container > .category-link) .cart {
-        margin: 10px 10px 12px;
-        padding: 10px 12px;
-        border-radius: 15px;
-    }
-    body:has(.container > .category-link) .cart-title {
-        font-size: 17px;
-    }
-    body:has(.container > .category-link) #cart {
-        margin-top: 5px;
-        font-size: 12px;
-        line-height: 1.35;
-    }
-    body:has(.container > .category-link) #cart br {
-        display: none;
-    }
-    body:has(.container > .category-link) #cart button {
-        padding: 2px 5px;
-        margin-left: 3px;
-    }
-    body:has(.container > .category-link) .checkout {
-        margin-top: 7px;
-        padding: 10px 6px;
-        font-size: 12px;
-        border-radius: 22px;
-    }
-    .container {
-        padding: 64px 12px 0;
-    }
-    .category {
-        width: 100%;
-        margin-right: 0;
-    }
-    .section-title {
-        font-size: 24px;
-    }
-    .product {
-        width: 100%;
-        margin: 20px auto;
-        gap: 16px;
-    }
-    .product-image {
-        width: 70%;
-        max-width: 260px;
-        max-height: 320px;
-        border-radius: 14px;
-    }
-    .sticker-image {
-        width: 100% !important;
-        height: 140px !important;
-        border-radius: 15px !important;
-    }
-}
-
-@media (max-width: 360px) {
-    body:has(.container > .category-link) .category {
-        height: 96px;
-    }
-    body:has(.container > .category-link) .category-image {
-        height: 60px;
-    }
-    body:has(.container > .category-link) .category-name {
-        font-size: 11px;
-    }
-    .product-image {
-        width: 65%;
-        max-width: 230px;
-        max-height: 290px;
-    }
-}
+        window.addEventListener("DOMContentLoaded", () => {
+            const savedLanguage = localStorage.getItem("language") || "it";
+            selectLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>
