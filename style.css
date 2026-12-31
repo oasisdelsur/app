@@ -5,10 +5,14 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
     background:
-        radial-gradient(circle at 20% 0%, rgba(255, 214, 102, 0.28), transparent 42%),
-        radial-gradient(circle at 80% 12%, rgba(255, 193, 7, 0.18), transparent 48%),
-        linear-gradient(180deg, #4a0912 0%, #2a060c 48%, #140306 100%);
+        radial-gradient(circle at 20% 0%, rgba(255, 214, 102, 0.24), transparent 42%),
+        radial-gradient(circle at 80% 15%, rgba(229, 9, 20, 0.22), transparent 45%),
+        linear-gradient(180deg, #3b0710 0%, #1d0409 55%, #090607 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     background-attachment: fixed;
     color: white;
     position: relative;
@@ -52,8 +56,8 @@ body {
     text-align: center;
     background: rgba(20, 20, 20, .75);
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 214, 102, .22);
-    box-shadow: 0 0 20px rgba(255, 214, 102, .08), 0 10px 30px rgba(0, 0, 0, .7);
+    border: 1px solid rgba(0, 255, 120, .15);
+    box-shadow: 0 0 20px rgba(0, 255, 120, .08), 0 10px 30px rgba(0, 0, 0, .7);
     transition: .3s;
 }
 
@@ -115,8 +119,8 @@ body {
     border-radius: 22px;
     background: rgba(20, 20, 20, .75);
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 214, 102, .22);
-    box-shadow: 0 0 20px rgba(255, 214, 102, .08);
+    border: 1px solid rgba(0, 255, 120, .15);
+    box-shadow: 0 0 20px rgba(0, 255, 120, .06);
 }
 
 .cart-title {
@@ -140,4 +144,207 @@ body {
     border: none;
     border-radius: 30px;
     font-size: 17px;
-    font-
+    font-weight: bold;
+}
+
+/* PULSANTE FRECCIA + SCRITTA (FIX DEFINITIVO) */
+.back-button,
+.back-link {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    z-index: 99999 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.back-button a,
+.back-link a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: auto !important;
+    min-width: max-content !important;
+    height: 40px !important;
+    padding: 0 16px 0 5px !important;
+    border-radius: 999px !important;
+    background: rgba(15, 15, 15, 0.92) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(0, 255, 120, 0.35) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap !important;
+}
+
+.back-button a::before,
+.back-link a::before {
+    content: none !important;
+}
+
+.back-circle {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    border-radius: 50% !important;
+    background: rgba(0, 255, 120, 0.16) !important;
+    border: 1px solid rgba(0, 255, 120, 0.35) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    color: #ffffff !important;
+    line-height: 1 !important;
+}
+
+.back-label {
+    display: inline-block !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+/* SFONDO NATALIZIO IN SECONDO PIANO */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background:
+        radial-gradient(circle at 12% 12%, rgba(255, 214, 102, 0.22), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(229, 9, 20, 0.22), transparent 36%);
+    filter: blur(40px);
+}
+
+body::after {
+    background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(2.5px 2.5px at 34% 46%, rgba(255, 245, 210, 0.35), transparent),
+        radial-gradient(2px 2px at 66% 26%, rgba(255, 255, 255, 0.4), transparent),
+        radial-gradient(2.5px 2.5px at 84% 68%, rgba(255, 245, 210, 0.35), transparent);
+}
+
+/* TELEFONI */
+@media (max-width: 500px) {
+    body:has(.container > .category-link) .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 9px;
+        padding: 62px 10px 0;
+        align-content: start;
+    }
+    body:has(.container > .category-link) .category-link {
+        min-width: 0;
+        display: block;
+    }
+    body:has(.container > .category-link) .category {
+        float: none;
+        width: 100%;
+        min-height: 0;
+        height: 105px;
+        margin: 0;
+        padding: 6px;
+        border-radius: 13px;
+        justify-content: center;
+        overflow: hidden;
+    }
+    body:has(.container > .category-link) .category-image {
+        width: 100%;
+        height: 68px;
+        min-height: 0;
+        margin: 0 0 4px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+    body:has(.container > .category-link) .category-name {
+        font-size: 12px;
+        line-height: 14px;
+        text-align: center;
+    }
+    body:has(.container > .category-link) .cart {
+        margin: 10px 10px 12px;
+        padding: 10px 12px;
+        border-radius: 15px;
+    }
+    body:has(.container > .category-link) .cart-title {
+        font-size: 17px;
+    }
+    body:has(.container > .category-link) #cart {
+        margin-top: 5px;
+        font-size: 12px;
+        line-height: 1.35;
+    }
+    body:has(.container > .category-link) #cart br {
+        display: none;
+    }
+    body:has(.container > .category-link) #cart button {
+        padding: 2px 5px;
+        margin-left: 3px;
+    }
+    body:has(.container > .category-link) .checkout {
+        margin-top: 7px;
+        padding: 10px 6px;
+        font-size: 12px;
+        border-radius: 22px;
+    }
+    .container {
+        padding: 64px 12px 0;
+    }
+    .category {
+        width: 100%;
+        margin-right: 0;
+    }
+    .section-title {
+        font-size: 24px;
+    }
+    .product {
+        width: 100%;
+        margin: 20px auto;
+        gap: 16px;
+    }
+    .product-image {
+        width: 70%;
+        max-width: 260px;
+        max-height: 320px;
+        border-radius: 14px;
+    }
+    .sticker-image {
+        width: 100% !important;
+        height: 140px !important;
+        border-radius: 15px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    body:has(.container > .category-link) .category {
+        height: 96px;
+    }
+    body:has(.container > .category-link) .category-image {
+        height: 60px;
+    }
+    body:has(.container > .category-link) .category-name {
+        font-size: 11px;
+    }
+    .product-image {
+        width: 65%;
+        max-width: 230px;
+        max-height: 290px;
+    }
+}
