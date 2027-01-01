@@ -79,7 +79,7 @@
             <span class="frozen-folder-title">📁 HIGLANDTERPS 73U</span>
             <span class="frozen-folder-arrow">›</span>
         </a>
-        <a href="nectar-boys.html" class="frozen-folder-card">
+        <a href="nectar-boys-220-73.html" class="frozen-folder-card">
             <span class="frozen-folder-title">📁 NÉCTAR BOYS 220/73</span>
             <span class="frozen-folder-arrow">›</span>
         </a>
@@ -90,30 +90,71 @@
     </div>
 </div>
 
+<div class="cart">
+    <div class="cart-title" data-translate="cartTitle">🛒 Carrello</div>
+    <div id="cart"><span data-translate="emptyCart">Nessun prodotto</span></div>
+    <button class="checkout" onclick="sendOrder()" data-translate="confirmOrder">📲 Conferma ordine</button>
+    <a href="bitcoin.html"><button class="checkout" data-translate="payBitcoin">₿ Paga in Bitcoin</button></a>
+    <a href="spedizioni.html"><button class="checkout" data-translate="shipping">📦 Spedizioni</button></a>
+    <a href="delivery.html"><button class="checkout" data-translate="delivery">🛵 Delivery</button></a>
+</div>
+
 <script>
-/* TRADUZIONI INTEGRATE */
 const translations = {
     it: {
-        back: "← Indietro"
+        back: "← Indietro",
+        cartTitle: "🛒 Carrello",
+        emptyCart: "Nessun prodotto",
+        confirmOrder: "📲 Conferma ordine",
+        payBitcoin: "₿ Paga in Bitcoin",
+        shipping: "📦 Spedizioni",
+        delivery: "🛵 Delivery",
+        emptyAlert: "Il carrello è vuoto",
+        orderMessage: "Ciao Oasis del Sur, vorrei ordinare:"
     },
     en: {
-        back: "← Back"
+        back: "← Back",
+        cartTitle: "🛒 Cart",
+        emptyCart: "No products",
+        confirmOrder: "📲 Confirm order",
+        payBitcoin: "₿ Pay with Bitcoin",
+        shipping: "📦 Shipping",
+        delivery: "🛵 Delivery",
+        emptyAlert: "The cart is empty",
+        orderMessage: "Hello Oasis del Sur, I would like to order:"
     },
     es: {
-        back: "← Atrás"
+        back: "← Atrás",
+        cartTitle: "🛒 Carrito",
+        emptyCart: "Ningún producto",
+        confirmOrder: "📲 Confirmar pedido",
+        payBitcoin: "₿ Pagar con Bitcoin",
+        shipping: "📦 Envíos",
+        delivery: "🛵 Delivery",
+        emptyAlert: "El carrito está vacío",
+        orderMessage: "Hola Oasis del Sur, quisiera hacer un pedido:"
     },
     de: {
-        back: "← Zurück"
+        back: "← Zurück",
+        cartTitle: "🛒 Warenkorb",
+        emptyCart: "Keine Produkte",
+        confirmOrder: "📲 Bestellung bestätigen",
+        payBitcoin: "₿ Mit Bitcoin bezahlen",
+        shipping: "📦 Versand",
+        delivery: "🛵 Delivery",
+        emptyAlert: "Der Warenkorb ist leer",
+        orderMessage: "Hallo Oasis del Sur, ich möchte bestellen:"
     }
 };
 
 function getLanguage() {
-    return localStorage.getItem("language") || "it";
+    const saved = localStorage.getItem("language") || "it";
+    return translations[saved] ? saved : "it";
 }
 
 function translatePage() {
     const lang = getLanguage();
-    const texts = translations[lang] || translations.it;
+    const texts = translations[lang];
     document.documentElement.lang = lang;
 
     document.querySelectorAll("[data-translate]").forEach(function(el) {
@@ -124,8 +165,97 @@ function translatePage() {
     });
 }
 
-window.addEventListener("load", translatePage);
-window.addEventListener("pageshow", translatePage);
+let cart = [];
+let stickers = [];
+let gadgets = [];
+
+function syncStorage() {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
+    stickers = JSON.parse(localStorage.getItem("stickers")) || [];
+    gadgets = JSON.parse(localStorage.getItem("gadgets")) || [];
+}
+
+function getGroupedList(arr) {
+    const grouped = {};
+    arr.forEach(function(item) { grouped[item] = (grouped[item] || 0) + 1; });
+    return grouped;
+}
+
+function showCart() {
+    syncStorage();
+    const box = document.getElementById("cart");
+    if (cart.length === 0 && stickers.length === 0 && gadgets.length === 0) {
+        box.innerHTML = translations[getLanguage()].emptyCart;
+        return;
+    }
+    const grouped = getGroupedList(cart);
+    const groupedStickers = getGroupedList(stickers);
+    const groupedGadgets = getGroupedList(gadgets);
+    box.innerHTML = "";
+
+    Object.keys(grouped).forEach(function(product) {
+        box.innerHTML += "• " + product + " × " + grouped[product] +
+            ' <button onclick="removeOneItem(\'' + product.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+    Object.keys(groupedStickers).forEach(function(sticker) {
+        box.innerHTML += "• [STATIC] " + sticker + " × " + groupedStickers[sticker] +
+            ' <button onclick="removeOneSticker(\'' + sticker.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+    Object.keys(groupedGadgets).forEach(function(gadget) {
+        box.innerHTML += "• [GADGET] " + gadget + " × " + groupedGadgets[gadget] +
+            ' <button onclick="removeOneGadget(\'' + gadget.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+}
+
+function removeOneItem(product) {
+    syncStorage();
+    const i = cart.lastIndexOf(product);
+    if (i !== -1) cart.splice(i, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showCart();
+}
+
+function removeOneSticker(sticker) {
+    syncStorage();
+    const i = stickers.lastIndexOf(sticker);
+    if (i !== -1) stickers.splice(i, 1);
+    localStorage.setItem("stickers", JSON.stringify(stickers));
+    showCart();
+}
+
+function removeOneGadget(gadget) {
+    syncStorage();
+    const i = gadgets.lastIndexOf(gadget);
+    if (i !== -1) gadgets.splice(i, 1);
+    localStorage.setItem("gadgets", JSON.stringify(gadgets));
+    showCart();
+}
+
+function sendOrder() {
+    syncStorage();
+    if (cart.length === 0 && stickers.length === 0 && gadgets.length === 0) {
+        alert(translations[getLanguage()].emptyAlert);
+        return;
+    }
+    const grouped = getGroupedList(cart);
+    const groupedStickers = getGroupedList(stickers);
+    const groupedGadgets = getGroupedList(gadgets);
+    let ordine = "";
+    Object.keys(grouped).forEach(function(p) { ordine += p + " × " + grouped[p] + "\n"; });
+    if (stickers.length > 0) {
+        ordine += "\nSTATIC:\n";
+        Object.keys(groupedStickers).forEach(function(s) { ordine += s + " × " + groupedStickers[s] + "\n"; });
+    }
+    if (gadgets.length > 0) {
+        ordine += "\nGADGETS:\n";
+        Object.keys(groupedGadgets).forEach(function(g) { ordine += g + " × " + groupedGadgets[g] + "\n"; });
+    }
+    const messaggio = translations[getLanguage()].orderMessage + "\n\n" + ordine;
+    window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(messaggio);
+}
+
+window.addEventListener("load", function() { translatePage(); showCart(); });
+window.addEventListener("pageshow", function() { translatePage(); showCart(); });
 </script>
 </body>
 </html>
