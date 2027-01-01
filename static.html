@@ -12,63 +12,140 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-.static-folders {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 25px 0;
-}
-
-.static-folder-card {
+.top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    text-decoration: none;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.cart-badge-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 30, 20, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 11px 16px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.static-empty-card {
     background: rgba(20, 30, 20, 0.75);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 18px;
-    padding: 20px 22px;
+    padding: 36px 24px;
+    text-align: center;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    margin: 25px 0;
 }
 
-.static-folder-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-.static-folder-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
+.static-empty-title {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 900;
     color: #ffffff;
     letter-spacing: 2px;
     text-transform: uppercase;
+    margin: 0 0 14px;
 }
 
-.static-folder-arrow {
-    font-size: 20px;
-    color: rgba(255, 255, 255, 0.75);
+.static-empty-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 24px;
+}
+
+.static-contact-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #ffffff;
+    color: #141e14;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
     font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 26px;
+    border-radius: 14px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.static-contact-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+.cart-drawer {
+    display: none;
+    background: rgba(15, 24, 15, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.cart-drawer.open {
+    display: block;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
 }
 </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="back-button">
-        <a href="shop.html" id="back" data-translate="back">
-            ← Indietro
-        </a>
+    <div class="top-bar">
+        <div class="back-button">
+            <a href="shop.html" id="back" data-translate="back">
+                ← Indietro
+            </a>
+        </div>
+
+        <button type="button" class="cart-badge-btn" id="toggle-cart" aria-expanded="false">
+            <span data-translate="cart">Carrello</span>
+            <span id="cart-count">0</span>
+        </button>
     </div>
 
-    <!-- VOCE STATIC -->
-    <div class="static-folders">
-        <a href="mountain-giants.html" class="static-folder-card">
-            <span class="static-folder-title">📁 MOUNTAIN GIANTS</span>
-            <span class="static-folder-arrow">›</span>
+    <div class="cart-drawer" id="cart-drawer">
+        <div id="cart-items"></div>
+    </div>
+
+    <!-- STATO VUOTO STATIC -->
+    <div class="static-empty-card">
+        <h1 class="static-empty-title" data-translate="title">Prodotti in arrivo</h1>
+        <p class="static-empty-text" data-translate="desc">
+            Al momento non ci sono articoli disponibili in questa sezione. Se hai qualcosa da offrirci, contattaci.
+        </p>
+        <a href="contatti.html" class="static-contact-btn" data-translate="contact">
+            Contattaci
         </a>
     </div>
 </div>
@@ -77,21 +154,77 @@
 /* TRADUZIONI INTEGRATE */
 const translations = {
     it: {
-        back: "← Indietro"
+        back: "← Indietro",
+        cart: "Carrello",
+        title: "Prodotti in arrivo",
+        desc: "Al momento non ci sono articoli disponibili in questa sezione. Se hai qualcosa da offrirci, contattaci.",
+        contact: "Contattaci",
+        emptyCart: "Il carrello è vuoto."
     },
     en: {
-        back: "← Back"
+        back: "← Back",
+        cart: "Cart",
+        title: "Products coming soon",
+        desc: "There are currently no products available in this section. If you have something to offer us, contact us.",
+        contact: "Contact us",
+        emptyCart: "Your cart is empty."
     },
     es: {
-        back: "← Atrás"
+        back: "← Atrás",
+        cart: "Carrito",
+        title: "Próximamente",
+        desc: "Ahora mismo no hay productos disponibles en esta sección. Si tienes algo que ofrecernos, contáctanos.",
+        contact: "Contáctanos",
+        emptyCart: "El carrito está vacío."
     },
     de: {
-        back: "← Zurück"
+        back: "← Zurück",
+        cart: "Warenkorb",
+        title: "Demnächst verfügbar",
+        desc: "In diesem Bereich sind aktuell keine Produkte verfügbar. Wenn Sie uns etwas anbieten möchten, kontaktieren Sie uns.",
+        contact: "Kontakt",
+        emptyCart: "Der Warenkorb ist leer."
     }
 };
 
 function getLanguage() {
     return localStorage.getItem("language") || "it";
+}
+
+function readCart() {
+    const candidateKeys = ["cart", "oasis_cart", "shop_cart", "orders", "order_cart"];
+    for (const key of candidateKeys) {
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+            if (parsed && Array.isArray(parsed.items)) return parsed.items;
+        } catch (e) {}
+    }
+    return [];
+}
+
+function renderCart() {
+    const lang = getLanguage();
+    const texts = translations[lang] || translations.it;
+    const items = readCart();
+    const totalQty = items.reduce((sum, item) => sum + (Number(item.qty ?? item.quantity) || 1), 0);
+
+    document.getElementById("cart-count").textContent = items.length ? totalQty : 0;
+
+    const listEl = document.getElementById("cart-items");
+    if (!items.length) {
+        listEl.innerHTML = `<div class="cart-item"><span>${texts.emptyCart}</span></div>`;
+        return;
+    }
+
+    listEl.innerHTML = items.map(item => {
+        const name = item.name || item.title || "Articolo";
+        const qty = Number(item.qty ?? item.quantity) || 1;
+        const price = item.price ? ` · ${item.price}` : "";
+        return `<div class="cart-item"><span>${name}${price}</span><strong>x${qty}</strong></div>`;
+    }).join("");
 }
 
 function translatePage() {
@@ -105,10 +238,19 @@ function translatePage() {
             el.textContent = texts[key];
         }
     });
+
+    renderCart();
 }
+
+document.getElementById("toggle-cart").addEventListener("click", function() {
+    const drawer = document.getElementById("cart-drawer");
+    const isOpen = drawer.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(isOpen));
+});
 
 window.addEventListener("load", translatePage);
 window.addEventListener("pageshow", translatePage);
+window.addEventListener("storage", renderCart);
 </script>
 </body>
 </html>
