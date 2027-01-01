@@ -32,6 +32,7 @@
     width: 100%;
     border-radius: 14px;
     background: #000000;
+    display: block;
 }
 .add-btn {
     margin-top: 12px;
@@ -60,7 +61,7 @@
 
     <div class="video-card">
         <div class="video-title">NÉCTAR BOYS 220/73</div>
-        <video class="video-player" controls playsinline preload="metadata">
+        <video class="video-player" autoplay muted loop playsinline controls preload="auto">
             <source src="videonectarboyz.mov" type="video/quicktime">
             <source src="videonectarboyz.mov" type="video/mp4">
         </video>
@@ -164,3 +165,86 @@ function addToCart(product) {
 }
 
 function getGroupedList(arr) {
+    const grouped = {};
+    arr.forEach(function(item) { grouped[item] = (grouped[item] || 0) + 1; });
+    return grouped;
+}
+
+function showCart() {
+    syncStorage();
+    const box = document.getElementById("cart");
+    if (cart.length === 0 && stickers.length === 0 && gadgets.length === 0) {
+        box.innerHTML = translations[getLanguage()].emptyCart;
+        return;
+    }
+    const grouped = getGroupedList(cart);
+    const groupedStickers = getGroupedList(stickers);
+    const groupedGadgets = getGroupedList(gadgets);
+    box.innerHTML = "";
+
+    Object.keys(grouped).forEach(function(product) {
+        box.innerHTML += "• " + product + " × " + grouped[product] +
+            ' <button onclick="removeOneItem(\'' + product.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+    Object.keys(groupedStickers).forEach(function(sticker) {
+        box.innerHTML += "• [STATIC] " + sticker + " × " + groupedStickers[sticker] +
+            ' <button onclick="removeOneSticker(\'' + sticker.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+    Object.keys(groupedGadgets).forEach(function(gadget) {
+        box.innerHTML += "• [GADGET] " + gadget + " × " + groupedGadgets[gadget] +
+            ' <button onclick="removeOneGadget(\'' + gadget.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+}
+
+function removeOneItem(product) {
+    syncStorage();
+    const i = cart.lastIndexOf(product);
+    if (i !== -1) cart.splice(i, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showCart();
+}
+
+function removeOneSticker(sticker) {
+    syncStorage();
+    const i = stickers.lastIndexOf(sticker);
+    if (i !== -1) stickers.splice(i, 1);
+    localStorage.setItem("stickers", JSON.stringify(stickers));
+    showCart();
+}
+
+function removeOneGadget(gadget) {
+    syncStorage();
+    const i = gadgets.lastIndexOf(gadget);
+    if (i !== -1) gadgets.splice(i, 1);
+    localStorage.setItem("gadgets", JSON.stringify(gadgets));
+    showCart();
+}
+
+function sendOrder() {
+    syncStorage();
+    if (cart.length === 0 && stickers.length === 0 && gadgets.length === 0) {
+        alert(translations[getLanguage()].emptyAlert);
+        return;
+    }
+    const grouped = getGroupedList(cart);
+    const groupedStickers = getGroupedList(stickers);
+    const groupedGadgets = getGroupedList(gadgets);
+    let ordine = "";
+    Object.keys(grouped).forEach(function(p) { ordine += p + " × " + grouped[p] + "\n"; });
+    if (stickers.length > 0) {
+        ordine += "\nSTATIC:\n";
+        Object.keys(groupedStickers).forEach(function(s) { ordine += s + " × " + groupedStickers[s] + "\n"; });
+    }
+    if (gadgets.length > 0) {
+        ordine += "\nGADGETS:\n";
+        Object.keys(groupedGadgets).forEach(function(g) { ordine += g + " × " + groupedGadgets[g] + "\n"; });
+    }
+    const messaggio = translations[getLanguage()].orderMessage + "\n\n" + ordine;
+    window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(messaggio);
+}
+
+window.addEventListener("load", function() { translatePage(); showCart(); });
+window.addEventListener("pageshow", function() { translatePage(); showCart(); });
+</script>
+</body>
+</html>
