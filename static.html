@@ -5,38 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Static - Oasis del Sur</title>
 <link rel="stylesheet" href="style.css">
-
-<!-- FONT LUXURY & PREMIUM FROM GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-.top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.cart-badge-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(20, 30, 20, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 14px;
-    padding: 11px 16px;
-    color: #ffffff;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
 .static-empty-card {
     background: rgba(20, 30, 20, 0.75);
     backdrop-filter: blur(10px);
@@ -48,7 +20,6 @@
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
     margin: 25px 0;
 }
-
 .static-empty-title {
     font-family: 'Cinzel', serif;
     font-size: 24px;
@@ -58,7 +29,6 @@
     text-transform: uppercase;
     margin: 0 0 14px;
 }
-
 .static-empty-text {
     font-family: 'Montserrat', sans-serif;
     font-size: 15px;
@@ -66,7 +36,6 @@
     color: rgba(255, 255, 255, 0.85);
     margin: 0 0 24px;
 }
-
 .static-contact-btn {
     display: inline-block;
     text-decoration: none;
@@ -79,178 +48,202 @@
     text-transform: uppercase;
     padding: 14px 26px;
     border-radius: 14px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.static-contact-btn:hover {
-    transform: translateY(-2px);
-    opacity: 0.92;
-}
-
-.cart-drawer {
-    display: none;
-    background: rgba(15, 24, 15, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 18px;
-    padding: 18px 20px;
-    margin-bottom: 18px;
-    color: #ffffff;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.cart-drawer.open {
-    display: block;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 9px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 13px;
-}
-
-.cart-item:last-child {
-    border-bottom: none;
 }
 </style>
 </head>
 <body>
-
 <div class="container">
-    <div class="top-bar">
-        <div class="back-button">
-            <a href="shop.html" id="back" data-translate="back">
-                ← Indietro
-            </a>
-        </div>
-
-        <button type="button" class="cart-badge-btn" id="toggle-cart" aria-expanded="false">
-            <span data-translate="cart">Carrello</span>
-            <span id="cart-count">0</span>
-        </button>
+    <div class="back-button">
+        <a href="shop.html">
+            <span class="back-circle">←</span>
+            <span class="back-label" data-translate="backShop">TORNA ALLO SHOP</span>
+        </a>
     </div>
 
-    <div class="cart-drawer" id="cart-drawer">
-        <div id="cart-items"></div>
-    </div>
-
-    <!-- STATO VUOTO STATIC -->
     <div class="static-empty-card">
         <h1 class="static-empty-title" data-translate="title">Prodotti in arrivo</h1>
         <p class="static-empty-text" data-translate="desc">
-            Al momento non ci sono articoli disponibili in questa sezione. Se hai qualcosa da offrirci, contattaci.
+            Prodotti in arrivo. Se hai qualcosa da offrirci, contattaci.
         </p>
-        <a href="contatti.html" class="static-contact-btn" data-translate="contact">
-            Contattaci
-        </a>
+        <a href="https://t.me/wordex17" class="static-contact-btn" data-translate="contact">Contattaci</a>
     </div>
 </div>
 
+<div class="cart">
+    <div class="cart-title" data-translate="cartTitle">🛒 Carrello</div>
+    <div id="cart"><span data-translate="emptyCart">Nessun prodotto</span></div>
+    <button class="checkout" onclick="sendOrder()" data-translate="confirmOrder">📲 Conferma ordine</button>
+    <a href="bitcoin.html"><button class="checkout" data-translate="payBitcoin">₿ Paga in Bitcoin</button></a>
+    <a href="spedizioni.html"><button class="checkout" data-translate="shipping">📦 Spedizioni</button></a>
+    <a href="delivery.html"><button class="checkout" data-translate="delivery">🛵 Delivery</button></a>
+</div>
+
 <script>
-/* TRADUZIONI INTEGRATE */
 const translations = {
     it: {
-        back: "← Indietro",
-        cart: "Carrello",
+        backShop: "TORNA ALLO SHOP",
         title: "Prodotti in arrivo",
-        desc: "Al momento non ci sono articoli disponibili in questa sezione. Se hai qualcosa da offrirci, contattaci.",
+        desc: "Prodotti in arrivo. Se hai qualcosa da offrirci, contattaci.",
         contact: "Contattaci",
-        emptyCart: "Il carrello è vuoto."
+        cartTitle: "🛒 Carrello",
+        emptyCart: "Nessun prodotto",
+        confirmOrder: "📲 Conferma ordine",
+        payBitcoin: "₿ Paga in Bitcoin",
+        shipping: "📦 Spedizioni",
+        delivery: "🛵 Delivery",
+        emptyAlert: "Il carrello è vuoto",
+        orderMessage: "Ciao Oasis del Sur, vorrei ordinare:"
     },
     en: {
-        back: "← Back",
-        cart: "Cart",
+        backShop: "BACK TO SHOP",
         title: "Products coming soon",
-        desc: "There are currently no products available in this section. If you have something to offer us, contact us.",
+        desc: "Products coming soon. If you have something to offer us, contact us.",
         contact: "Contact us",
-        emptyCart: "Your cart is empty."
+        cartTitle: "🛒 Cart",
+        emptyCart: "No products",
+        confirmOrder: "📲 Confirm order",
+        payBitcoin: "₿ Pay with Bitcoin",
+        shipping: "📦 Shipping",
+        delivery: "🛵 Delivery",
+        emptyAlert: "The cart is empty",
+        orderMessage: "Hello Oasis del Sur, I would like to order:"
     },
     es: {
-        back: "← Atrás",
-        cart: "Carrito",
+        backShop: "VOLVER A LA TIENDA",
         title: "Próximamente",
-        desc: "Ahora mismo no hay productos disponibles en esta sección. Si tienes algo que ofrecernos, contáctanos.",
+        desc: "Próximamente. Si tienes algo que ofrecernos, contáctanos.",
         contact: "Contáctanos",
-        emptyCart: "El carrito está vacío."
+        cartTitle: "🛒 Carrito",
+        emptyCart: "Ningún producto",
+        confirmOrder: "📲 Confirmar pedido",
+        payBitcoin: "₿ Pagar con Bitcoin",
+        shipping: "📦 Envíos",
+        delivery: "🛵 Delivery",
+        emptyAlert: "El carrito está vacío",
+        orderMessage: "Hola Oasis del Sur, quisiera hacer un pedido:"
     },
     de: {
-        back: "← Zurück",
-        cart: "Warenkorb",
+        backShop: "ZURÜCK ZUM SHOP",
         title: "Demnächst verfügbar",
-        desc: "In diesem Bereich sind aktuell keine Produkte verfügbar. Wenn Sie uns etwas anbieten möchten, kontaktieren Sie uns.",
+        desc: "Demnächst verfügbar. Wenn Sie uns etwas anbieten möchten, kontaktieren Sie uns.",
         contact: "Kontakt",
-        emptyCart: "Der Warenkorb ist leer."
+        cartTitle: "🛒 Warenkorb",
+        emptyCart: "Keine Produkte",
+        confirmOrder: "📲 Bestellung bestätigen",
+        payBitcoin: "₿ Mit Bitcoin bezahlen",
+        shipping: "📦 Versand",
+        delivery: "🛵 Delivery",
+        emptyAlert: "Der Warenkorb ist leer",
+        orderMessage: "Hallo Oasis del Sur, ich möchte bestellen:"
     }
 };
 
 function getLanguage() {
-    return localStorage.getItem("language") || "it";
-}
-
-function readCart() {
-    const candidateKeys = ["cart", "oasis_cart", "shop_cart", "orders", "order_cart"];
-    for (const key of candidateKeys) {
-        const raw = localStorage.getItem(key);
-        if (!raw) continue;
-        try {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
-            if (parsed && Array.isArray(parsed.items)) return parsed.items;
-        } catch (e) {}
-    }
-    return [];
-}
-
-function renderCart() {
-    const lang = getLanguage();
-    const texts = translations[lang] || translations.it;
-    const items = readCart();
-    const totalQty = items.reduce((sum, item) => sum + (Number(item.qty ?? item.quantity) || 1), 0);
-
-    document.getElementById("cart-count").textContent = items.length ? totalQty : 0;
-
-    const listEl = document.getElementById("cart-items");
-    if (!items.length) {
-        listEl.innerHTML = `<div class="cart-item"><span>${texts.emptyCart}</span></div>`;
-        return;
-    }
-
-    listEl.innerHTML = items.map(item => {
-        const name = item.name || item.title || "Articolo";
-        const qty = Number(item.qty ?? item.quantity) || 1;
-        const price = item.price ? ` · ${item.price}` : "";
-        return `<div class="cart-item"><span>${name}${price}</span><strong>x${qty}</strong></div>`;
-    }).join("");
+    const saved = localStorage.getItem("language") || "it";
+    return translations[saved] ? saved : "it";
 }
 
 function translatePage() {
-    const lang = getLanguage();
-    const texts = translations[lang] || translations.it;
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-translate]").forEach(function(el) {
-        const key = el.getAttribute("data-translate");
-        if (texts[key]) {
-            el.textContent = texts[key];
-        }
+    const language = getLanguage();
+    const texts = translations[language];
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-translate]").forEach(function(element) {
+        const key = element.getAttribute("data-translate");
+        if (texts[key]) element.textContent = texts[key];
     });
-
-    renderCart();
 }
 
-document.getElementById("toggle-cart").addEventListener("click", function() {
-    const drawer = document.getElementById("cart-drawer");
-    const isOpen = drawer.classList.toggle("open");
-    this.setAttribute("aria-expanded", String(isOpen));
-});
+let cart = [];
+let stickers = [];
+let gadgets = [];
 
-window.addEventListener("load", translatePage);
-window.addEventListener("pageshow", translatePage);
-window.addEventListener("storage", renderCart);
+function syncStorage() {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
+    stickers = JSON.parse(localStorage.getItem("stickers")) || [];
+    gadgets = JSON.parse(localStorage.getItem("gadgets")) || [];
+}
+
+function getGroupedList(arr) {
+    const grouped = {};
+    arr.forEach(function(item) { grouped[item] = (grouped[item] || 0) + 1; });
+    return grouped;
+}
+
+function showCart() {
+    syncStorage();
+    const box = document.getElementById("cart");
+    if (cart.length === 0 && stickers.length === 0 && gadgets.length === 0) {
+        box.innerHTML = translations[getLanguage()].emptyCart;
+        return;
+    }
+    const grouped = getGroupedList(cart);
+    const groupedStickers = getGroupedList(stickers);
+    const groupedGadgets = getGroupedList(gadgets);
+    box.innerHTML = "";
+
+    Object.keys(grouped).forEach(function(product) {
+        box.innerHTML += "• " + product + " × " + grouped[product] +
+            ' <button onclick="removeOneItem(\'' + product.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+    Object.keys(groupedStickers).forEach(function(sticker) {
+        box.innerHTML += "• [STATIC] " + sticker + " × " + groupedStickers[sticker] +
+            ' <button onclick="removeOneSticker(\'' + sticker.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+    Object.keys(groupedGadgets).forEach(function(gadget) {
+        box.innerHTML += "• [GADGET] " + gadget + " × " + groupedGadgets[gadget] +
+            ' <button onclick="removeOneGadget(\'' + gadget.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+    });
+}
+
+function removeOneItem(product) {
+    syncStorage();
+    const i = cart.lastIndexOf(product);
+    if (i !== -1) cart.splice(i, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showCart();
+}
+
+function removeOneSticker(sticker) {
+    syncStorage();
+    const i = stickers.lastIndexOf(sticker);
+    if (i !== -1) stickers.splice(i, 1);
+    localStorage.setItem("stickers", JSON.stringify(stickers));
+    showCart();
+}
+
+function removeOneGadget(gadget) {
+    syncStorage();
+    const i = gadgets.lastIndexOf(gadget);
+    if (i !== -1) gadgets.splice(i, 1);
+    localStorage.setItem("gadgets", JSON.stringify(gadgets));
+    showCart();
+}
+
+function sendOrder() {
+    syncStorage();
+    if (cart.length === 0 && stickers.length === 0 && gadgets.length === 0) {
+        alert(translations[getLanguage()].emptyAlert);
+        return;
+    }
+    const grouped = getGroupedList(cart);
+    const groupedStickers = getGroupedList(stickers);
+    const groupedGadgets = getGroupedList(gadgets);
+    let ordine = "";
+    Object.keys(grouped).forEach(function(p) { ordine += p + " × " + grouped[p] + "\n"; });
+    if (stickers.length > 0) {
+        ordine += "\nSTATIC:\n";
+        Object.keys(groupedStickers).forEach(function(s) { ordine += s + " × " + groupedStickers[s] + "\n"; });
+    }
+    if (gadgets.length > 0) {
+        ordine += "\nGADGETS:\n";
+        Object.keys(groupedGadgets).forEach(function(g) { ordine += g + " × " + groupedGadgets[g] + "\n"; });
+    }
+    const messaggio = translations[getLanguage()].orderMessage + "\n\n" + ordine;
+    window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(messaggio);
+}
+
+window.addEventListener("load", function() { translatePage(); showCart(); });
+window.addEventListener("pageshow", function() { translatePage(); showCart(); });
 </script>
 </body>
 </html>
