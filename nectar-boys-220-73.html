@@ -3,129 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frozen - Oasis del Sur</title>
+<title>Néctar Boys 220/73 - Oasis del Sur</title>
 <link rel="stylesheet" href="style.css">
-
-<!-- FONT LUXURY & PREMIUM FROM GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-/* SCHEDE CARTELLE FROZEN */
-.frozen-folders {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 25px 0;
-}
-
-.frozen-folder-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    text-decoration: none;
+.video-card {
     background: rgba(20, 30, 20, 0.75);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 18px;
-    padding: 20px 22px;
+    padding: 18px;
+    margin: 20px 0;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, border-color 0.2s ease;
 }
-
-.frozen-folder-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-.frozen-folder-title {
+.video-title {
     font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: #ffffff;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
+    margin: 0 0 12px;
 }
-
-.frozen-folder-arrow {
-    font-size: 20px;
-    color: rgba(255, 255, 255, 0.75);
+.video-player {
+    width: 100%;
+    border-radius: 14px;
+    background: #000000;
+}
+.add-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #141e14;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
     font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
 }
 </style>
 </head>
 <body>
-
 <div class="container">
     <div class="back-button">
-        <a href="shop.html" id="back" data-translate="back">
-            ← Indietro
+        <a href="frozen.html">
+            <span class="back-circle">←</span>
+            <span class="back-label" data-translate="backFrozen">TORNA A FROZEN</span>
         </a>
     </div>
 
-    <!-- VOCI FROZEN -->
-    <div class="frozen-folders">
-        <a href="eggs-120u.html" class="frozen-folder-card">
-            <span class="frozen-folder-title">📁 EGGS 120U</span>
-            <span class="frozen-folder-arrow">›</span>
-        </a>
-        <a href="higlandterps-90u.html" class="frozen-folder-card">
-            <span class="frozen-folder-title">📁 HIGLANDTERPS 90U</span>
-            <span class="frozen-folder-arrow">›</span>
-        </a>
-        <a href="higlandterps-73u.html" class="frozen-folder-card">
-            <span class="frozen-folder-title">📁 HIGLANDTERPS 73U</span>
-            <span class="frozen-folder-arrow">›</span>
-        </a>
-        <a href="nectar-boys-220-73.html" class="frozen-folder-card">
-            <span class="frozen-folder-title">📁 NÉCTAR BOYS 220/73</span>
-            <span class="frozen-folder-arrow">›</span>
-        </a>
-        <a href="bhang-farm.html" class="frozen-folder-card">
-            <span class="frozen-folder-title">📁 BHANG FARM</span>
-            <span class="frozen-folder-arrow">›</span>
-        </a>
+    <div class="video-card">
+        <div class="video-title">NÉCTAR BOYS 220/73</div>
+        <video class="video-player" controls playsinline preload="metadata">
+            <source src="nectar-boys-220-73.mp4" type="video/mp4">
+        </video>
+        <button class="add-btn" onclick="addToCart('Néctar Boys 220/73')" data-translate="addCart">
+            + Aggiungi al carrello
+        </button>
     </div>
 </div>
 
+<div class="cart">
+    <div class="cart-title" data-translate="cartTitle">🛒 Carrello</div>
+    <div id="cart"><span data-translate="emptyCart">Nessun prodotto</span></div>
+    <button class="checkout" onclick="sendOrder()" data-translate="confirmOrder">📲 Conferma ordine</button>
+    <a href="bitcoin.html"><button class="checkout" data-translate="payBitcoin">₿ Paga in Bitcoin</button></a>
+    <a href="spedizioni.html"><button class="checkout" data-translate="shipping">📦 Spedizioni</button></a>
+    <a href="delivery.html"><button class="checkout" data-translate="delivery">🛵 Delivery</button></a>
+</div>
+
 <script>
-/* TRADUZIONI INTEGRATE */
 const translations = {
     it: {
-        back: "← Indietro"
+        backFrozen: "TORNA A FROZEN",
+        addCart: "+ Aggiungi al carrello",
+        cartTitle: "🛒 Carrello",
+        emptyCart: "Nessun prodotto",
+        confirmOrder: "📲 Conferma ordine",
+        payBitcoin: "₿ Paga in Bitcoin",
+        shipping: "📦 Spedizioni",
+        delivery: "🛵 Delivery",
+        emptyAlert: "Il carrello è vuoto",
+        orderMessage: "Ciao Oasis del Sur, vorrei ordinare:"
     },
     en: {
-        back: "← Back"
+        backFrozen: "BACK TO FROZEN",
+        addCart: "+ Add to cart",
+        cartTitle: "🛒 Cart",
+        emptyCart: "No products",
+        confirmOrder: "📲 Confirm order",
+        payBitcoin: "₿ Pay with Bitcoin",
+        shipping: "📦 Shipping",
+        delivery: "🛵 Delivery",
+        emptyAlert: "The cart is empty",
+        orderMessage: "Hello Oasis del Sur, I would like to order:"
     },
     es: {
-        back: "← Atrás"
+        backFrozen: "VOLVER A FROZEN",
+        addCart: "+ Añadir al carrito",
+        cartTitle: "🛒 Carrito",
+        emptyCart: "Ningún producto",
+        confirmOrder: "📲 Confirmar pedido",
+        payBitcoin: "₿ Pagar con Bitcoin",
+        shipping: "📦 Envíos",
+        delivery: "🛵 Delivery",
+        emptyAlert: "El carrito está vacío",
+        orderMessage: "Hola Oasis del Sur, quisiera hacer un pedido:"
     },
     de: {
-        back: "← Zurück"
+        backFrozen: "ZURÜCK ZU FROZEN",
+        addCart: "+ In den Warenkorb",
+        cartTitle: "🛒 Warenkorb",
+        emptyCart: "Keine Produkte",
+        confirmOrder: "📲 Bestellung bestätigen",
+        payBitcoin: "₿ Mit Bitcoin bezahlen",
+        shipping: "📦 Versand",
+        delivery: "🛵 Delivery",
+        emptyAlert: "Der Warenkorb ist leer",
+        orderMessage: "Hallo Oasis del Sur, ich möchte bestellen:"
     }
 };
 
 function getLanguage() {
-    return localStorage.getItem("language") || "it";
+    const saved = localStorage.getItem("language") || "it";
+    return translations[saved] ? saved : "it";
 }
 
 function translatePage() {
-    const lang = getLanguage();
-    const texts = translations[lang] || translations.it;
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-translate]").forEach(function(el) {
-        const key = el.getAttribute("data-translate");
-        if (texts[key]) {
-            el.textContent = texts[key];
-        }
-    });
-}
-
-window.addEventListener("load", translatePage);
-window.addEventListener("pageshow", translatePage);
-</script>
-</body>
-</html>
+    const language = getLanguage();
+    const texts = translations[language];
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-translate]").forEach(function(element) {
+        const key = element.getAttribute("data-translate");
+        if
