@@ -61,7 +61,8 @@
     <div class="video-card">
         <div class="video-title">NÉCTAR BOYS 220/73</div>
         <video class="video-player" controls playsinline preload="metadata">
-            <source src="nectar-boys-220-73.mp4" type="video/mp4">
+            <source src="videonectarboyz.mov" type="video/quicktime">
+            <source src="videonectarboyz.mov" type="video/mp4">
         </video>
         <button class="add-btn" onclick="addToCart('Néctar Boys 220/73')" data-translate="addCart">
             + Aggiungi al carrello
@@ -141,4 +142,25 @@ function translatePage() {
     document.documentElement.lang = language;
     document.querySelectorAll("[data-translate]").forEach(function(element) {
         const key = element.getAttribute("data-translate");
-        if
+        if (texts[key]) element.textContent = texts[key];
+    });
+}
+
+let cart = [];
+let stickers = [];
+let gadgets = [];
+
+function syncStorage() {
+    cart = JSON.parse(localStorage.getItem("cart")) || [];
+    stickers = JSON.parse(localStorage.getItem("stickers")) || [];
+    gadgets = JSON.parse(localStorage.getItem("gadgets")) || [];
+}
+
+function addToCart(product) {
+    syncStorage();
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showCart();
+}
+
+function getGroupedList(arr) {
